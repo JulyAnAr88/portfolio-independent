@@ -1,0 +1,111 @@
+---
+import SectionEyebrow from '../brand/SectionEyebrow.astro';
+import { CAPABILITIES } from '../../config/capabilities';
+import { withBase } from '../../utils/paths';
+---
+
+<section class="section">
+  <div class="wrap" data-reveal>
+    <SectionEyebrow index="02" label="Áreas de trabajo" />
+    <div class="areas-head">
+      <h2 class="section-title">Cinco disciplinas, una misma mirada</h2>
+      <a class="link-arrow" href={withBase('/capabilities/')}>Ver áreas en detalle</a>
+    </div>
+
+    <ul class="areas-list">
+      {
+        CAPABILITIES.map((area, i) => (
+          <li class="areas-item">
+            <a class="areas-link" href={withBase(`/capabilities/#${area.id}`)}>
+              <span class="areas-index">{String(i + 1).padStart(2, '0')}</span>
+              <span class="areas-name">{area.name}</span>
+              <span class="areas-tagline">{area.tagline}</span>
+              <span class="areas-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .areas-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-xl);
+  }
+
+  .areas-list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .areas-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .areas-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'index name arrow'
+      'index tagline arrow';
+    column-gap: var(--space-md);
+    align-items: baseline;
+    row-gap: 0.2rem;
+    padding-block: 1.35rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: background-color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+  }
+
+  .areas-link:hover {
+    background: var(--surface);
+    padding-left: 0.6rem;
+  }
+
+  .areas-index {
+    grid-area: index;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    align-self: center;
+  }
+
+  .areas-name {
+    grid-area: name;
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+
+  .areas-tagline {
+    grid-area: tagline;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .areas-arrow {
+    grid-area: arrow;
+    align-self: center;
+    color: var(--text-muted);
+    transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+
+  .areas-link:hover .areas-arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 720px) {
+    .areas-link {
+      grid-template-columns: 3.5rem 1fr 1fr auto;
+      grid-template-areas: 'index name tagline arrow';
+    }
+  }
+</style>

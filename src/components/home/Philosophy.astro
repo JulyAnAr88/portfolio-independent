@@ -1,0 +1,66 @@
+---
+import SectionEyebrow from '../brand/SectionEyebrow.astro';
+import { withBase } from '../../utils/paths';
+---
+
+<section class="section">
+  <div class="wrap philosophy" data-reveal>
+    <div class="philosophy__main">
+      <SectionEyebrow index="01" label="Filosofía" />
+      <p class="philosophy__statement">
+        Todo descubrimiento significativo comienza con una pregunta. Observamos,
+        investigamos y conectamos ideas para comprender problemas complejos y
+        transformar el conocimiento en soluciones útiles.
+      </p>
+      <p class="philosophy__support">
+        Creemos que el conocimiento no simplemente se acumula: se explora, se
+        cuestiona, se conecta y se transforma en algo significativo. ASTRYON opera
+        como un observatorio del conocimiento: un lugar desde el cual mirar
+        problemas, descubrir patrones y construir nuevas posibilidades.
+      </p>
+      <a class="link-arrow" href={withBase('/studio/')}>Conocer el estudio</a>
+    </div>
+    <p class="philosophy__marginalia mono-note" aria-hidden="true">
+      EXPLORE — UNDERSTAND — TRANSFORM
+    </p>
+  </div>
+</section>
+
+<style>
+  .philosophy {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .philosophy__statement {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: 1.3;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  .philosophy__support {
+    color: var(--text-muted);
+    max-width: 58ch;
+    margin-top: var(--space-md);
+  }
+
+  .philosophy__support + .link-arrow {
+    margin-top: var(--space-lg);
+  }
+
+  .philosophy__marginalia {
+    align-self: end;
+    letter-spacing: 0.3em;
+    writing-mode: vertical-rl;
+    justify-self: end;
+    opacity: 0.7;
+  }
+
+  @media (min-width: 820px) {
+    .philosophy {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

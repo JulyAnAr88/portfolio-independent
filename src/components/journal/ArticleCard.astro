@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../../utils/content';
+import { withBase } from '../../utils/paths';
+
+interface Props {
+  post: CollectionEntry<'journal'>;
+}
+
+const { post } = Astro.props;
+const minutes = readingTime(post.body ?? '');
+---
+
+<article class="article-card" data-reveal>
+  <div class="article-card__meta mono-note">
+    <span>{post.data.category}</span>
+    <span>{formatDate(post.data.pubDate)}</span>
+    <span>{minutes} min de lectura</span>
+  </div>
+  <h2 class="article-card__title">
+    <a href={withBase(`/journal/${post.id}/`)}>{post.data.title}</a>
+  </h2>
+  <p class="article-card__desc">{post.data.description}</p>
+  {
+    post.data.tags.length > 0 && (
+      <p class="article-card__tags mono-note">
+        {post.data.tags.map((tag) => `#${tag}`).join(' · ')}
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .article-card {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .article-card__meta {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .article-card__meta span:first-child {
+    color: var(--accent);
+  }
+
+  .article-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .article-card__title a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .article-card__title a:hover {
+    color: var(--accent);
+  }
+
+  .article-card__desc {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    max-width: 62ch;
+  }
+
+  .article-card__tags {
+    opacity: 0.8;
+  }
+</style>

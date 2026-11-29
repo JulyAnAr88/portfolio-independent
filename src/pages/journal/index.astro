@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionEyebrow from '../../components/brand/SectionEyebrow.astro';
+import ArticleCard from '../../components/journal/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const description =
+  'Journal de ASTRYON STUDIO: notas técnicas, ideas, experimentos, investigaciones y aprendizajes sobre datos, IA y tecnología.';
+---
+
+<Base title="Journal" description={description}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="00" label="Journal — Exploraciones" />
+      <h1 class="journal-title" data-reveal>Cuaderno de exploraciones.</h1>
+      <p class="lead" data-reveal>
+        Notas técnicas, ideas, experimentos y aprendizajes: el registro público
+        de lo que se observa, se prueba y se aprende en el camino.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      {
+        posts.length > 0 ? (
+          posts.map((post) => <ArticleCard post={post} />)
+        ) : (
+          <p class="journal-empty mono-note">
+            No hay publicaciones todavía. Volverán pronto con notas y experimentos.
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .journal-title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .lead {
+    margin-top: var(--space-md);
+  }
+
+  .journal-empty {
+    padding-block: var(--space-xl);
+  }
+</style>

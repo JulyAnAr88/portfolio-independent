@@ -1,0 +1,14 @@
+---
+/** Etiqueta monoespaciada de sección con numeración y línea guía. */
+interface Props {
+  index: string;
+  label: string;
+}
+
+const { index, label } = Astro.props;
+---
+
+<p class="eyebrow">
+  <span class="eyebrow__index">{index}</span>
+  <span>{label}</span>
+</p>

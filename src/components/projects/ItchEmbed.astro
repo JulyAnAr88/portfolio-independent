@@ -1,0 +1,99 @@
+---
+/**
+ * Embed de juego de itch.io con carga diferida: el iframe solo se inserta
+ * cuando la persona lo inicia (mejor rendimiento y menos distracción).
+ * El marco se integra a la identidad ASTRYON.
+ */
+interface Props {
+  src: string;
+  gamePage: string;
+  title: string;
+}
+
+const { src, gamePage, title } = Astro.props;
+---
+
+<figure class="itch-embed">
+  <div class="itch-embed__frame" data-itch-frame>
+    <button type="button" class="itch-embed__start" data-itch-start data-src={src}>
+      <span class="itch-embed__run mono-note" aria-hidden="true">▶ EJECUTAR DEMO</span>
+      <span class="mono-note">El juego se carga desde itch.io al iniciarlo</span>
+    </button>
+  </div>
+  <figcaption class="itch-embed__caption mono-note">
+    <a href={gamePage} target="_blank" rel="noopener noreferrer">{title} — jugar en itch.io ↗</a>
+  </figcaption>
+</figure>
+
+<style>
+  .itch-embed__frame {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    background: var(--bg-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .itch-embed__frame :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .itch-embed__start {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    width: 100%;
+    color: var(--text-muted);
+    transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+
+  .itch-embed__start:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .itch-embed__run {
+    font-size: var(--text-sm);
+    letter-spacing: 0.22em;
+    color: var(--accent);
+  }
+
+  .itch-embed__caption {
+    margin-top: var(--space-xs);
+  }
+
+  .itch-embed__caption a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .itch-embed__caption a:hover {
+    color: var(--text);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-itch-start]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.dataset.src;
+      const frame = btn.closest('[data-itch-frame]');
+      if (!src || !frame) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Juego embebido desde itch.io';
+      iframe.allowFullscreen = true;
+      iframe.setAttribute('allow', 'autoplay; fullscreen *; gamepad;');
+      iframe.loading = 'lazy';
+      frame.replaceChildren(iframe);
+    });
+  });
+</script>

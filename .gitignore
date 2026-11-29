@@ -1,0 +1,10 @@
+# Dependencias
+node_modules/
+
+# Salida de build
+dist/
+.astro/
+
+# Sistema
+.DS_Store
+*.log

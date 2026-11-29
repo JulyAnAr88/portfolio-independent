@@ -1,0 +1,211 @@
+---
+import Base from '../../layouts/Base.astro';
+import CelestialDiagram from '../../components/brand/CelestialDiagram.astro';
+import ItchEmbed from '../../components/projects/ItchEmbed.astro';
+import { getCollection, render } from 'astro:content';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const { title, summary, category, status, year, tech, links, embed, problema, enfoque } =
+  project.data;
+
+const STATUS_LABELS: Record<string, string> = {
+  'publicado': 'Publicado',
+  'experimental': 'Experimental',
+  'en-desarrollo': 'En desarrollo',
+};
+
+const description = summary;
+---
+
+<Base title={title} description={description}>
+  <article class="section">
+    <div class="wrap">
+      <p class="breadcrumb mono-note">
+        <a href={withBase('/projects/')}>← Proyectos</a>
+      </p>
+
+      <header class="detail-head" data-reveal>
+        <p class="mono-note detail-head__category">{category}</p>
+        <h1 class="detail-head__title">{title}</h1>
+        <p class="detail-head__summary">{summary}</p>
+
+        <dl class="detail-meta mono-note">
+          <div class="detail-meta__item">
+            <dt>Estado</dt>
+            <dd><span class="status-tag" data-status={status}>{STATUS_LABELS[status] ?? status}</span></dd>
+          </div>
+          {
+            year && (
+              <div class="detail-meta__item">
+                <dt>Período</dt>
+                <dd>{year}</dd>
+              </div>
+            )
+          }
+          {
+            tech.length > 0 && (
+              <div class="detail-meta__item detail-meta__item--wide">
+                <dt>Tecnologías</dt>
+                <dd>{tech.join(' · ')}</dd>
+              </div>
+            )
+          }
+        </dl>
+
+        {
+          links.length > 0 && (
+            <div class="detail-links">
+              {links.map((link) => (
+                <a class="btn btn--ghost" href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      {
+        embed && (
+          <div class="detail-embed" data-reveal>
+            <ItchEmbed src={embed.url} gamePage={embed.gamePage} title={embed.title} />
+          </div>
+        )
+      }
+
+      {
+        !embed && (
+          <div class="detail-viewport" aria-hidden="true" data-reveal>
+            <CelestialDiagram size={180} class="detail-viewport__diagram" />
+            <p class="mono-note">SIN CAPTURAS DISPONIBLES TODAVÍA</p>
+          </div>
+        )
+      }
+
+      <div class="detail-body prose" data-reveal>
+        {
+          (problema || enfoque) && (
+            <>
+              {problema && (
+                <>
+                  <h2>Problema o contexto</h2>
+                  <p>{problema}</p>
+                </>
+              )}
+              {enfoque && (
+                <>
+                  <h2>Enfoque y solución</h2>
+                  <p>{enfoque}</p>
+                </>
+              )}
+            </>
+          )
+        }
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--text);
+  }
+
+  .detail-head {
+    margin-top: var(--space-lg);
+    max-width: 60rem;
+  }
+
+  .detail-head__category {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .detail-head__title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .detail-head__summary {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    margin-top: var(--space-md);
+    max-width: 52ch;
+  }
+
+  .detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-md);
+  }
+
+  .detail-meta__item dt {
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: var(--space-2xs);
+  }
+
+  .detail-meta__item dd {
+    margin: 0;
+  }
+
+  .detail-meta__item--wide {
+    flex-basis: 100%;
+  }
+
+  .detail-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .detail-embed {
+    margin-top: var(--space-xl);
+  }
+
+  .detail-viewport {
+    margin-top: var(--space-xl);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    min-height: 18rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    color: var(--mist);
+  }
+
+  .detail-viewport__diagram {
+    color: var(--mist);
+    opacity: 0.4;
+  }
+
+  .detail-body {
+    margin-top: var(--space-xl);
+  }
+</style>

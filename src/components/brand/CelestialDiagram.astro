@@ -1,0 +1,68 @@
+---
+/**
+ * Diagrama astronómico decorativo: círculos concéntricos, órbitas punteadas,
+ * marcas de gradación y puntos-estrella. Solo decorativo (aria-hidden).
+ * Se tiñe con `color` vía CSS y se ajusta con `size`.
+ */
+interface Props {
+  size?: number | string;
+  class?: string;
+}
+
+const { size = '100%', class: className } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 400 400"
+  fill="none"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+>
+  <g stroke="currentColor" stroke-width="1">
+    <circle cx="200" cy="200" r="196" opacity="0.5" />
+    <circle cx="200" cy="200" r="150" opacity="0.4" stroke-dasharray="2 7" />
+    <circle cx="200" cy="200" r="104" opacity="0.55" />
+    <circle cx="200" cy="200" r="58" opacity="0.35" stroke-dasharray="1.5 5" />
+    <circle cx="200" cy="200" r="24" opacity="0.5" />
+
+    <!-- Marcas de gradación cada 30 grados sobre la órbita media -->
+    <g opacity="0.6">
+      <line x1="200" y1="92" x2="200" y2="104" />
+      <line x1="200" y1="296" x2="200" y2="308" />
+      <line x1="92" y1="200" x2="104" y2="200" />
+      <line x1="296" y1="200" x2="308" y2="200" />
+      <line x1="135.4" y1="135.4" x2="143.7" y2="143.7" />
+      <line x1="256.3" y1="256.3" x2="264.6" y2="264.6" />
+      <line x1="264.6" y1="135.4" x2="256.3" y2="143.7" />
+      <line x1="143.7" y1="256.3" x2="135.4" y2="264.6" />
+    </g>
+
+    <!-- Ejes finos -->
+    <line x1="200" y1="4" x2="200" y2="396" opacity="0.25" />
+    <line x1="4" y1="200" x2="396" y2="200" opacity="0.25" />
+
+    <!-- Órbita desplazada (elipse) con un punto en tránsito -->
+    <ellipse cx="200" cy="200" rx="176" ry="120" opacity="0.3" transform="rotate(-18 200 200)" />
+    <circle cx="356" cy="146" r="3.5" opacity="0.9" fill="currentColor" stroke="none" />
+  </g>
+
+  <!-- Estrellas fijas -->
+  <g fill="currentColor" stroke="none">
+    <circle cx="200" cy="200" r="3" opacity="0.9" />
+    <circle cx="304" cy="96" r="1.6" opacity="0.7" />
+    <circle cx="120" cy="66" r="1.3" opacity="0.5" />
+    <circle cx="76" cy="286" r="1.6" opacity="0.6" />
+    <circle cx="330" cy="288" r="1.3" opacity="0.5" />
+    <circle cx="252" cy="330" r="1.2" opacity="0.45" />
+  </g>
+
+  <!-- Estrella de orientación -->
+  <path
+    fill="currentColor"
+    opacity="0.9"
+    d="M200 176 C201.4 190 210 198.6 224 200 C210 201.4 201.4 210 200 224 C198.6 210 190 201.4 176 200 C190 198.6 198.6 190 200 176 Z"
+  />
+</svg>

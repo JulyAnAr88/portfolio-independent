@@ -1,0 +1,25 @@
+---
+title: UP Estudio Creativo
+summary: "Sitio web a medida para un estudio de gestión de redes de Santa Fe: planes de trabajo, catálogo de servicios y contacto directo por WhatsApp."
+category: Systems & Automation
+status: publicado
+tech: ['HTML', 'CSS', 'JavaScript']
+links:
+  - label: Visitar sitio
+    url: https://upstudiocreativo.com.ar/
+problema: UP Estudio Creativo necesitaba una presencia web clara que mostrara sus planes de gestión de redes, sus servicios puntuales y su propuesta, con un canal de contacto inmediato y medible.
+enfoque: Diseño y desarrollo de una página única a medida, con navegación por secciones, presentación de planes y servicios, y botones de contacto directo por WhatsApp con mensajes pre-cargados según el plan o servicio elegido.
+featured: true
+order: 1
+---
+
+Sitio web institucional y comercial desarrollado a medida para **UP Estudio
+Creativo**, un estudio de gestión de redes y contenido de Santa Fe, Argentina.
+
+El sitio presenta la propuesta del estudio (quién es, cómo trabaja, qué planes
+ofrece), una sección de servicios a medida y un cierre de contacto directo.
+Cada llamada a la acción abre WhatsApp con un mensaje pre-cargado y contextual,
+para que la consulta llegue con el contexto ya puesto.
+
+El desarrollo se hizo como sitio estático a medida, priorizando legibilidad,
+velocidad de carga y una estructura fácil de mantener.

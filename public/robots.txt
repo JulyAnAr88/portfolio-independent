@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap — actualizar si cambia el dominio o el nombre del repo
+Sitemap: https://julyanar88.github.io/astryon-studio/sitemap-index.xml

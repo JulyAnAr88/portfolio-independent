@@ -1,0 +1,14 @@
+<!--
+  Favicon provisional de ASTRYON STUDIO (placeholder).
+  Marca simplificada: arcos de la "A" + estrella de ocho puntas.
+  Reemplazar cuando exista el logotipo definitivo.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#101C2D"/>
+  <g fill="none" stroke="#B69A70" stroke-width="2" stroke-linecap="round">
+    <path d="M17 50 Q24 30 32 16"/>
+    <path d="M47 50 Q40 30 32 16"/>
+    <path d="M23.5 40.5 Q32 37.5 40.5 40.5"/>
+  </g>
+  <path fill="#B69A70" d="M32 28.5 q1.2 8 7 9.5 q-5.8 1.5 -7 9.5 q-1.2 -8 -7 -9.5 q5.8 -1.5 7 -9.5 z"/>
+</svg>

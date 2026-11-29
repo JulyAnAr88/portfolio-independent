@@ -1,0 +1,52 @@
+<!--
+  Imagen social OG de ASTRYON STUDIO (1200x630) — versión generada desde SVG
+  con la paleta de la marca. Se rasteriza a public/og.png con sharp.
+  Reemplazable por el arte definitivo cuando exista.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101C2D"/>
+
+  <!-- Diagrama astronómico lateral, decorativo -->
+  <g stroke="#9CAFC3" fill="none">
+    <g transform="translate(930 315)">
+      <circle r="215" stroke-width="1.2" opacity="0.38"/>
+      <circle r="155" stroke-width="1" stroke-dasharray="2 8" opacity="0.3"/>
+      <circle r="96" stroke-width="1" opacity="0.26"/>
+      <ellipse rx="196" ry="132" transform="rotate(-18)" stroke-width="1" opacity="0.22"/>
+      <line x1="0" y1="-248" x2="0" y2="248" stroke-width="1" opacity="0.15"/>
+      <line x1="-248" y1="0" x2="248" y2="0" stroke-width="1" opacity="0.15"/>
+      <circle cx="128" cy="-114" r="3" fill="#B69A70" stroke="none" opacity="0.9"/>
+      <circle cx="-142" cy="66" r="2" fill="#9CAFC3" stroke="none" opacity="0.7"/>
+      <circle cx="66" cy="176" r="2" fill="#9CAFC3" stroke="none" opacity="0.55"/>
+      <path fill="#B69A70" stroke="none" opacity="0.9"
+        d="M0 -22 C2 -6 8 -2 22 0 C8 2 2 6 0 22 C-2 6 -8 2 -22 0 C-8 -2 -2 -6 0 -22 Z"/>
+    </g>
+  </g>
+
+  <!-- Estrellas fijas dispersas -->
+  <g fill="#9CAFC3">
+    <circle cx="120" cy="110" r="2" opacity="0.5"/>
+    <circle cx="360" cy="70" r="1.6" opacity="0.4"/>
+    <circle cx="520" cy="160" r="1.4" opacity="0.35"/>
+    <circle cx="200" cy="480" r="1.6" opacity="0.4"/>
+    <circle cx="640" cy="540" r="1.6" opacity="0.4"/>
+  </g>
+
+  <!-- Símbolo ASTRYON: A construida con arcos y estrella de ocho puntas -->
+  <g stroke="#B69A70" fill="none" stroke-linecap="round">
+    <path d="M172 372 Q206 240 240 132" stroke-width="4"/>
+    <path d="M308 372 Q274 240 240 132" stroke-width="4"/>
+    <path d="M186 326 Q240 302 294 326" stroke-width="3"/>
+  </g>
+  <path fill="#B69A70"
+    d="M240 214 C243 240 254 251 280 254 C254 257 243 268 240 294 C237 268 226 257 200 254 C226 251 237 240 240 214 Z"/>
+  <path fill="#B69A70" opacity="0.85"
+    transform="rotate(45 240 254)"
+    d="M240 226 C242 242 248 250 264 252 C248 254 242 262 240 278 C238 262 232 254 216 252 C232 250 238 242 240 226 Z"/>
+
+  <!-- Texto de marca -->
+  <text x="100" y="524" font-family="Liberation Serif, serif" font-weight="700"
+    font-size="46" letter-spacing="10" fill="#E9E5DC">ASTRYON STUDIO</text>
+  <text x="102" y="572" font-family="Liberation Serif, serif" font-style="italic"
+    font-size="30" fill="#B69A70">Knowledge is a journey.</text>
+</svg>

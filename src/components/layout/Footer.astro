@@ -1,0 +1,152 @@
+---
+import AstryonSymbol from '../brand/AstryonSymbol.astro';
+import { SITE, SOCIALS } from '../../config/site';
+import { NAV_LINKS } from '../../config/navigation';
+import { withBase } from '../../utils/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__logo">
+          <AstryonSymbol size={44} variant="mark" />
+          <span>{SITE.name}</span>
+        </p>
+        <p class="site-footer__tagline">{SITE.tagline}</p>
+        <p class="site-footer__desc">{SITE.shortDescription}</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Explorar el sitio">
+        <h2 class="site-footer__heading">Explorar</h2>
+        <ul>
+          {
+            NAV_LINKS.map((link) => (
+              <li>
+                <a href={withBase(link.href)}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__channels">
+        <h2 class="site-footer__heading">Canales</h2>
+        <ul>
+          <li>
+            <a href={`mailto:${SITE.email}`} rel="noopener">{SITE.email}</a>
+          </li>
+          {
+            SOCIALS.map((social) => (
+              <li>
+                <a href={social.url} target="_blank" rel="noopener noreferrer">
+                  {social.label} <span class="mono-note">{social.handle}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {SITE.name} · {SITE.location}</p>
+      <p class="mono-note">{SITE.tagline} — sitio estático construido con Astro</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-2xl) var(--space-lg);
+    margin-top: var(--space-3xl);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-xl);
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.24em;
+  }
+
+  .site-footer__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lg);
+    color: var(--accent);
+    margin-top: var(--space-md);
+  }
+
+  .site-footer__desc {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    max-width: 34ch;
+    margin-top: var(--space-xs);
+  }
+
+  .site-footer__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .site-footer__nav ul,
+  .site-footer__channels ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .site-footer__nav a,
+  .site-footer__channels a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__nav a:hover,
+  .site-footer__channels a:hover {
+    color: var(--text);
+  }
+
+  .site-footer__channels .mono-note {
+    font-size: 0.8em;
+    opacity: 0.8;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 720px) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>

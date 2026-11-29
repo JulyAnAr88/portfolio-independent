@@ -1,0 +1,270 @@
+---
+import AstryonSymbol from '../brand/AstryonSymbol.astro';
+import { SITE } from '../../config/site';
+import { NAV_LINKS } from '../../config/navigation';
+import { withBase, BASE } from '../../utils/paths';
+
+const route =
+  Astro.url.pathname.replace(/\/+$/, '').startsWith(BASE) && BASE
+    ? Astro.url.pathname.replace(/\/+$/, '').slice(BASE.length) || '/'
+    : Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) => {
+  const normalized = href.replace(/\/+$/, '') || '/';
+  return route === normalized;
+};
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href={withBase('/')} aria-label={`${SITE.name} — Inicio`}>
+      <AstryonSymbol size={30} variant="mark" />
+      <span class="brand__name">{SITE.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={withBase(link.href)}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={['site-nav__link', { 'is-active': isActive(link.href) }]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="burger"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      data-menu-toggle
+    >
+      <span class="burger__bar"></span>
+      <span class="burger__bar"></span>
+      <span class="burger__bar"></span>
+      <span class="visually-hidden">Abrir menú</span>
+    </button>
+  </div>
+</header>
+
+<!-- Menú móvil: panel completo, enlaces numerados -->
+<div class="menu" id="menu-movil" hidden>
+  <nav class="menu__nav wrap" aria-label="Menú">
+    <ol class="menu__list">
+      {
+        NAV_LINKS.map((link, i) => (
+          <li class="menu__item">
+            <a href={withBase(link.href)} class="menu__link" data-menu-link>
+              <span class="menu__index">{String(i + 1).padStart(2, '0')}</span>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="menu__foot mono-note">
+      <span>{SITE.tagline}</span>
+      <span>{SITE.location}</span>
+    </p>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .brand__name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .site-nav {
+    display: none;
+    align-items: center;
+    gap: clamp(1.1rem, 2.4vw, 2.1rem);
+  }
+
+  .site-nav__link {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    padding-block: 0.4em;
+    border-bottom: 1px solid transparent;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+
+  .site-nav__link:hover {
+    color: var(--text);
+  }
+
+  .site-nav__link.is-active {
+    color: var(--accent);
+    border-bottom-color: var(--accent-decor);
+  }
+
+  /* ---- Botón hamburguesa ---- */
+  .burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    align-items: stretch;
+  }
+
+  .burger__bar {
+    height: 1.5px;
+    background: var(--text);
+    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+
+  .burger[aria-expanded='true'] .burger__bar:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .burger[aria-expanded='true'] .burger__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger[aria-expanded='true'] .burger__bar:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* ---- Menú móvil ---- */
+  .menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: 90;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+
+  .menu__nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl) var(--space-lg);
+    min-height: 100%;
+  }
+
+  .menu__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu__item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    padding-block: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    color: var(--text);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+  }
+
+  .menu__link:hover {
+    color: var(--accent);
+    padding-left: 0.4rem;
+  }
+
+  .menu__index {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+
+  .menu__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  @media (min-width: 820px) {
+    .site-nav {
+      display: flex;
+    }
+
+    .burger {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.getElementById('menu-movil');
+
+  function setMenu(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    const label = toggle.querySelector('.visually-hidden');
+    if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    if (open) {
+      menu.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+    } else {
+      menu.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+    }
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    setMenu(!isOpen);
+  });
+
+  // Cerrar al elegir un enlace o con Escape
+  menu?.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>

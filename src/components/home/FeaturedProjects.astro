@@ -1,0 +1,48 @@
+---
+import SectionEyebrow from '../brand/SectionEyebrow.astro';
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from '../projects/ProjectCard.astro';
+import { withBase } from '../../utils/paths';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap" data-reveal>
+    <SectionEyebrow index="03" label="Proyectos" />
+    <div class="featured-head">
+      <h2 class="section-title">Trabajos y experimentos seleccionados</h2>
+      <a class="link-arrow" href={withBase('/projects/')}>Ver todos los proyectos</a>
+    </div>
+
+    <div class="featured-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-xl);
+  }
+
+  .featured-grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 820px) {
+    .featured-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

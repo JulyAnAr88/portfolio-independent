@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionEyebrow from '../components/brand/SectionEyebrow.astro';
+import ContactCTA from '../components/home/ContactCTA.astro';
+import { FOUNDER } from '../config/site';
+
+const description =
+  'La filosofía de ASTRYON STUDIO: qué significa Knowledge is a journey, cómo se combinan investigación, análisis y construcción, y los principios que guían el estudio.';
+
+/** Diagrama del enfoque: recorrido desde la matemática hasta los problemas reales. */
+const FLOW = [
+  { level: 'MATEMÁTICA', children: null },
+  { level: 'DATOS', children: ['ANALÍTICA', 'ETL', 'VISUALIZACIÓN'] },
+  { level: 'SOFTWARE', children: ['IA', 'NLP', 'AUTOMATIZACIÓN'] },
+  { level: 'PROBLEMAS REALES', children: null },
+];
+---
+
+<Base title="Estudio" description={description}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="00" label="El estudio" />
+      <h1 class="studio-title" data-reveal>
+        Un observatorio del conocimiento.
+      </h1>
+      <p class="lead" data-reveal>
+        ASTRYON STUDIO es un estudio independiente que explora la intersección
+        entre datos, tecnología e inteligencia.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow prose">
+      <SectionEyebrow index="01" label="Knowledge is a journey" />
+      <h2 data-reveal>El conocimiento como recorrido</h2>
+      <p data-reveal>
+        «Knowledge is a journey» es más que un eslogan: es una manera de
+        trabajar. El conocimiento no es algo que simplemente se acumula; se
+        explora, se cuestiona, se conecta y se transforma en soluciones.
+      </p>
+      <p data-reveal>
+        Cada proyecto se trata como un recorrido: partir de una pregunta real,
+        observar el problema y sus datos, explorar los caminos posibles y
+        construir una respuesta que aporte claridad y utilidad. La estrella del
+        símbolo de ASTRYON representa exactamente eso: una referencia para
+        orientarse, no un destino final.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow prose">
+      <SectionEyebrow index="02" label="Enfoque" />
+      <h2 data-reveal>Datos, tecnología e inteligencia</h2>
+      <p data-reveal>
+        Los tres campos se refuerzan entre sí. La matemática y el análisis dan
+        base sólida; el software convierte ideas en herramientas; la
+        inteligencia —humana y artificial— multiplica lo que se puede entender
+        y automatizar. El punto de llegada siempre es el mismo: problemas
+        reales, soluciones útiles.
+      </p>
+    </div>
+
+    <!-- Diagrama del enfoque: flujo desde la matemática a los problemas reales -->
+    <div class="wrap">
+      <div class="flow" role="img" aria-label="Diagrama: desde la matemática, pasando por datos y software, hasta los problemas reales." data-reveal>
+        {
+          FLOW.map((node, i) => (
+            <div class="flow__node">
+              <p class="flow__level mono-note">{node.level}</p>
+              {node.children && (
+                <ul class="flow__children mono-note">
+                  {node.children.map((child) => (
+                    <li>{child}</li>
+                  ))}
+                </ul>
+              )}
+              {i < FLOW.length - 1 && (
+                <span class="flow__arrow" aria-hidden="true">↓</span>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="03" label="Principios" />
+      <ol class="principles">
+        <li class="principles__item" data-reveal>
+          <h3>Curiosidad</h3>
+          <p>Cada pregunta abre un horizonte. La curiosidad es el motor que inicia cada recorrido.</p>
+        </li>
+        <li class="principles__item" data-reveal>
+          <h3>Rigor</h3>
+          <p>Verificar antes de afirmar. Los datos y las afirmaciones se sostienen con evidencia.</p>
+        </li>
+        <li class="principles__item" data-reveal>
+          <h3>Exploración</h3>
+          <p>Probar, comparar y equivocarse rápido para encontrar el enfoque correcto.</p>
+        </li>
+        <li class="principles__item" data-reveal>
+          <h3>Claridad</h3>
+          <p>Explicar sin jerga innecesaria. La complejidad se resuelve, no se exhibe.</p>
+        </li>
+        <li class="principles__item" data-reveal>
+          <h3>Utilidad</h3>
+          <p>El resultado final tiene que resolver algo concreto para alguien concreto.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow founder" data-reveal>
+      <SectionEyebrow index="04" label="Quién está detrás" />
+      <div class="founder__card">
+        <div>
+          <h2 class="founder__name">{FOUNDER.name}</h2>
+          <p class="founder__role mono-note">{FOUNDER.role}</p>
+        </div>
+        <p class="founder__bio">{FOUNDER.bio}</p>
+        <div class="founder__links">
+          <a class="link-arrow" href={FOUNDER.links.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <a class="link-arrow" href={FOUNDER.links.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+          <a class="link-arrow" href={FOUNDER.links.portfolio} target="_blank" rel="noopener noreferrer">
+            Portfolio personal ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>
+
+<style>
+  .studio-title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .lead {
+    margin-top: var(--space-md);
+  }
+
+  /* ---- Diagrama del enfoque ---- */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+    padding: var(--space-lg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .flow__node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .flow__level {
+    color: var(--accent);
+    letter-spacing: 0.22em;
+  }
+
+  .flow__children {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    opacity: 0.85;
+  }
+
+  .flow__children li {
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 0.15em 0.8em;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+
+  .flow__arrow {
+    color: var(--text-muted);
+    margin-top: var(--space-2xs);
+  }
+
+  /* ---- Principios ---- */
+  .principles {
+    list-style: none;
+    padding: 0;
+    counter-reset: principle;
+    margin-top: var(--space-md);
+  }
+
+  .principles__item {
+    counter-increment: principle;
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-md);
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .principles__item h3 {
+    font-size: var(--text-lg);
+  }
+
+  .principles__item h3::before {
+    content: counter(principle, decimal-leading-zero) ' ';
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+    vertical-align: 0.35em;
+    margin-right: 0.6em;
+  }
+
+  .principles__item p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    max-width: 58ch;
+  }
+
+  /* ---- Fundador ---- */
+  .founder__card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .founder__name {
+    font-size: var(--text-xl);
+  }
+
+  .founder__role {
+    margin-top: var(--space-2xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .founder__bio {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .founder__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+  }
+</style>

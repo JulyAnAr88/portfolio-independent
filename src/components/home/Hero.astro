@@ -1,0 +1,150 @@
+---
+import AstryonSymbol from '../brand/AstryonSymbol.astro';
+import CelestialDiagram from '../brand/CelestialDiagram.astro';
+import { SITE, BRAND_PHRASES } from '../../config/site';
+import { withBase } from '../../utils/paths';
+---
+
+<section class="hero" aria-label="Presentación de {SITE.name}">
+  <!-- Diagrama astronómico de fondo: solo decorativo -->
+  <div class="hero__bg" aria-hidden="true">
+    <CelestialDiagram class="hero__diagram hero__diagram--main" />
+    <CelestialDiagram class="hero__diagram hero__diagram--side" />
+  </div>
+
+  <div class="wrap hero__content">
+    <AstryonSymbol size={112} class="hero__symbol" data-reveal />
+
+    <p class="hero__eyebrow" data-reveal>
+      ESTUDIO INDEPENDIENTE · DATOS — TECNOLOGÍA — INTELIGENCIA
+    </p>
+
+    <h1 class="hero__title" data-reveal>{SITE.name}</h1>
+
+    <p class="hero__tagline" data-reveal>{SITE.tagline}</p>
+
+    <p class="hero__desc" data-reveal>
+      An independent studio exploring the intersection of data, technology and
+      intelligence.
+    </p>
+
+    <div class="hero__ctas" data-reveal>
+      <a class="btn btn--primary" href={withBase('/projects/')}>Explorar proyectos</a>
+      <a class="btn btn--ghost" href={withBase('/contact/')}>Conversemos</a>
+    </div>
+  </div>
+
+  <div class="hero__strip" aria-hidden="true">
+    <div class="wrap mono-note">
+      {BRAND_PHRASES[1]} — {BRAND_PHRASES[2]}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    color: var(--mist);
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .hero__diagram {
+    position: absolute;
+  }
+
+  .hero__diagram--main {
+    width: min(58rem, 130vw);
+    right: -18%;
+    top: 50%;
+    translate: 0 -50%;
+    animation: hero-drift 140s linear infinite;
+  }
+
+  .hero__diagram--side {
+    width: min(22rem, 60vw);
+    left: -6%;
+    bottom: -14%;
+    opacity: 0.5;
+    animation: hero-drift 200s linear infinite reverse;
+  }
+
+  /* Rotación lentísima: se desactiva con prefers-reduced-motion (global.css) */
+  @keyframes hero-drift {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .hero__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+
+  .hero__symbol {
+    color: var(--accent-decor);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.26em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero__title {
+    font-size: var(--text-hero);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hero__tagline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-xl);
+    color: var(--accent);
+    margin-top: var(--space-xs);
+  }
+
+  .hero__desc {
+    max-width: 46ch;
+    color: var(--text-muted);
+    margin-top: var(--space-md);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+
+  .hero__strip {
+    position: absolute;
+    inset: auto 0 0 0;
+    border-top: 1px solid var(--line);
+    padding-block: 0.8rem;
+    text-align: center;
+  }
+
+  .hero__strip .mono-note {
+    letter-spacing: 0.22em;
+  }
+</style>

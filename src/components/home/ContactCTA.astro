@@ -1,0 +1,57 @@
+---
+import SectionEyebrow from '../brand/SectionEyebrow.astro';
+import { withBase } from '../../utils/paths';
+---
+
+<section class="section">
+  <div class="wrap cta" data-reveal>
+    <SectionEyebrow index="05" label="Contacto" />
+    <p class="cta__quote">
+      Every project begins somewhere: with a question, a challenge or an idea
+      worth exploring.
+    </p>
+    <p class="cta__support">
+      Todo proyecto empieza en algún punto: una pregunta, un desafío o una idea
+      que vale la pena explorar. Conversemos sobre la tuya.
+    </p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" href={withBase('/contact/')}>Explorémoslo juntos</a>
+      <a class="btn btn--ghost" href={withBase('/projects/')}>Ver proyectos</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta .eyebrow {
+    align-self: stretch;
+  }
+
+  .cta__quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-2xl);
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+
+  .cta__support {
+    color: var(--text-muted);
+    max-width: 52ch;
+    margin-top: var(--space-md);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+  }
+</style>

@@ -1,0 +1,81 @@
+/*
+ * ASTRYON STUDIO — Tokens de diseño
+ * Paleta, tipografía, espaciado y temas.
+ * Los tokens son la única fuente de verdad visual: no hardcodear colores.
+ */
+
+:root {
+  /* ---- Paleta base (identidad) ---- */
+  --midnight: #101c2d; /* Midnight Library — fondo principal */
+  --slate: #263a50; /* Astral Slate — superficies secundarias */
+  --brass: #b69a70; /* Antique Brass — acento cálido */
+  --mist: #9cafc3; /* Silver Mist — texto secundario y líneas */
+  --parchment: #e9e5dc; /* Parchment — superficies editoriales */
+  --cyan: #38afc1; /* Celestial Cyan — acento tecnológico puntual */
+
+  /* ---- Tema oscuro (por defecto) ---- */
+  --bg: var(--midnight);
+  --bg-soft: #15233a; /* panel apenas más claro que el fondo */
+  --surface: rgba(38, 58, 80, 0.32);
+  --line: rgba(156, 175, 195, 0.2);
+  --line-strong: rgba(156, 175, 195, 0.42);
+  --text: #e9e5dc;
+  --text-muted: #9cafc3;
+  --accent: #b69a70;
+  --accent-decor: #b69a70;
+  --accent-hover: #cdb48d;
+  --accent-ink: #101c2d; /* texto sobre acento */
+  --interactive: #38afc1;
+  --interactive-strong: #5cc8d8;
+
+  /* ---- Tipografía ---- */
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, Menlo, monospace;
+
+  --text-xs: 0.72rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.125rem, 0.4vw + 1rem, 1.3125rem);
+  --text-xl: clamp(1.35rem, 1vw + 1.1rem, 1.75rem);
+  --text-2xl: clamp(1.75rem, 2.2vw + 1rem, 2.625rem);
+  --text-3xl: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+  --text-hero: clamp(2.9rem, 8vw, 6rem);
+
+  /* ---- Espaciado ---- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.25rem;
+  --space-2xl: 5rem;
+  --space-3xl: clamp(5rem, 11vw, 8.5rem);
+
+  /* ---- Estructura ---- */
+  --container: 69rem;
+  --container-narrow: 46rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 4.25rem;
+  --radius: 2px;
+  --dur: 220ms;
+  --ease: cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+/* ---- Tema editorial claro (artículos, informes) ---- */
+[data-theme='parchment'] {
+  --bg: var(--parchment);
+  --bg-soft: #e1dcd0;
+  --surface: rgba(16, 28, 45, 0.05);
+  --line: rgba(16, 28, 45, 0.16);
+  --line-strong: rgba(16, 28, 45, 0.34);
+  --text: #182438;
+  --text-muted: #46586d;
+  --accent: #8f7343; /* latón oscurecido: legible sobre marfil */
+  --accent-decor: #b69a70; /* latón original: solo decorativo */
+  --accent-hover: #6f5830;
+  --accent-ink: #e9e5dc;
+  --interactive: #1d7e8f;
+  --interactive-strong: #155f6c;
+}

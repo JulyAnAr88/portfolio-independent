@@ -1,0 +1,76 @@
+---
+import SectionEyebrow from '../brand/SectionEyebrow.astro';
+
+const STEPS = [
+  { name: 'Observe', gloss: 'Mirar el problema y sus datos con atención.' },
+  { name: 'Understand', gloss: 'Comprender el contexto antes de proponer.' },
+  { name: 'Explore', gloss: 'Probar caminos, comparar enfoques y aprender.' },
+  { name: 'Build', gloss: 'Construir la solución, por simple o compleja que sea.' },
+  { name: 'Refine', gloss: 'Medir, pulir y mejorar de forma iterativa.' },
+];
+---
+
+<section class="section">
+  <div class="wrap" data-reveal>
+    <SectionEyebrow index="04" label="Proceso de trabajo" />
+    <h2 class="section-title process-title">Un método es un mapa, no una jaula</h2>
+
+    <ol class="process">
+      {
+        STEPS.map((step, i) => (
+          <li class="process__step">
+            <span class="process__num mono-note">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="process__name">{step.name}</h3>
+            <p class="process__gloss">{step.gloss}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-title {
+    margin-bottom: var(--space-xl);
+  }
+
+  .process {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-lg);
+    counter-reset: step;
+  }
+
+  .process__step {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-md);
+  }
+
+  .process__num {
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .process__name {
+    font-size: var(--text-lg);
+    margin-top: var(--space-xs);
+  }
+
+  .process__gloss {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin-top: var(--space-2xs);
+  }
+
+  @media (min-width: 960px) {
+    .process {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-md);
+    }
+
+    .process__step {
+      padding-top: var(--space-md);
+    }
+  }
+</style>
