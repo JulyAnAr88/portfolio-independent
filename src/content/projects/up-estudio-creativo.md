@@ -1,7 +1,7 @@
 ---
 title: UP Estudio Creativo
 summary: "Sitio web a medida para un estudio de gestión de redes de Santa Fe: planes de trabajo, catálogo de servicios y contacto directo por WhatsApp."
-category: Systems & Automation
+category: Sistemas y automatización
 status: publicado
 tech: ['HTML', 'CSS', 'JavaScript']
 links:

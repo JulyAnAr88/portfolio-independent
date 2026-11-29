@@ -31,11 +31,12 @@ Pensamos el journal como un espacio editorial con cuatro tipos de notas:
 Compartir el proceso obliga a ordenarlo. Escribir lo que se aprende es una
 forma de entenderlo mejor, y si además le sirve a alguien más que está
 recorriendo un camino parecido, mejor todavía: *there's only one thing I like
-more than sharing what I know with other people, and that's learning.*
+more than sharing what I know with other people, and that's learning* —
+«School», Madonna.
 
 El resto del sitio cuenta qué hace ASTRYON: las
 [áreas de trabajo](../../capabilities/), los [proyectos](../../projects/) y,
 si querés conversar sobre una idea, el canal de [contacto](../../contact/).
 Este cuaderno, en cambio, cuenta cómo se piensa.
 
-*Knowledge is a journey. This is the logbook.*
+*El conocimiento es un viaje. Este es el cuaderno de bitácora.*

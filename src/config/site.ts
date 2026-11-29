@@ -6,7 +6,7 @@
 
 export const SITE = {
   name: 'ASTRYON STUDIO',
-  tagline: 'Knowledge is a journey.',
+  tagline: 'El conocimiento es un viaje.',
   shortDescription:
     'Estudio independiente que explora la intersección entre datos, tecnología e inteligencia.',
   description:
@@ -34,8 +34,8 @@ export const SOCIALS = [
 /** Fundador del estudio — datos reales del perfil de GitHub. */
 export const FOUNDER = {
   name: 'Julián Aragón',
-  role: 'Data Analyst · Profesor de Matemática · Maestrandía en Ciencia de Datos',
-  bio: 'Analista de datos y profesor de matemática, en maestría de Ciencia de Datos (UADER + UNLu). Construye pipelines de ETL, capas semánticas y tableros, y explora la intersección entre la ingeniería de datos, la analítica, el software y la IA.',
+  role: 'Analista de datos · Profesor de matemática · Maestría en Ciencia de Datos',
+  bio: 'Analista de datos y profesor de matemática, en maestría de Ciencia de Datos (UADER + UNLu). Construye flujos de ETL, capas semánticas y tableros, y explora la intersección entre la ingeniería de datos, la analítica, el software y la IA.',
   links: {
     github: 'https://github.com/JulyAnAr88',
     linkedin: 'https://www.linkedin.com/in/juli%C3%A1n-arag%C3%B3n-73a061220/',
@@ -43,12 +43,12 @@ export const FOUNDER = {
   },
 } as const;
 
-/** Frases de marca autorizadas (brief §3). El tagline no se reemplaza. */
+/** Frases de marca (brief §3, traducidas al español). La cita del journal queda en inglés. */
 export const BRAND_PHRASES = [
-  'Knowledge is a journey.',
-  'Explore. Understand. Transform.',
-  'Every question opens a new horizon.',
-  'Discover patterns. Connect ideas. Create solutions.',
+  'El conocimiento es un viaje.',
+  'Explorar. Comprender. Transformar.',
+  'Cada pregunta abre un nuevo horizonte.',
+  'Descubrir patrones. Conectar ideas. Crear soluciones.',
 ] as const;
 
 export type Social = (typeof SOCIALS)[number];

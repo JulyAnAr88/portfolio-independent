@@ -194,8 +194,11 @@ bloquee la carpeta `_astro/`) y el workflow `.github/workflows/deploy.yml`.
   forma honesta. No hay métricas, clientes ni testimonios inventados.
 - **Journal**: arranca con una nota de apertura real; la colección ya soporta
   categorías, tags, fecha y tiempo de lectura.
-- **Idioma**: interfaz en español (`lang="es"`), frases de marca en inglés
-  según el brief. La arquitectura permite agregar `/en/` sin reescritura.
+- **Idioma**: todo el contenido de la interfaz está en español (`lang="es"`).
+  Único texto en inglés: la cita de Madonna en la nota de apertura del
+  journal. Si más adelante se quiere versión bilingüe ES/EN con selector,
+  Astro 5 lo soporta de forma nativa (rutas `/es/` y `/en/` + opción `i18n`
+  en `astro.config.mjs`), sin dependencias nuevas.
 - **Despliegue**: preconfigurado para GitHub Pages como página de proyecto
   (`base` + enlaces base-aware + `.nojekyll` + workflow de Actions).
 - **Accesibilidad**: HTML semántico, skip link, foco visible, contraste

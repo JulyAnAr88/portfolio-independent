@@ -10,11 +10,11 @@ export const NAV_LINKS = [
 
 /** Categorías de área de trabajo (compartidas por capacidades y proyectos). */
 export const CATEGORIES = [
-  'Data & Insights',
-  'Systems & Automation',
-  'Artificial Intelligence',
-  'Research & Development',
-  'Video Games & Interactive Experiences',
+  'Datos y análisis',
+  'Sistemas y automatización',
+  'Inteligencia artificial',
+  'Investigación y desarrollo',
+  'Videojuegos y experiencias interactivas',
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];

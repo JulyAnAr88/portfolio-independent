@@ -1,7 +1,7 @@
 ---
 title: Carrera al Bachi
 summary: "Videojuego de plataformas 2D jugable desde el navegador: llegar hasta la escuela sorteando obstáculos. Desarrollado con PixiJS."
-category: Video Games & Interactive Experiences
+category: Videojuegos y experiencias interactivas
 status: experimental
 year: '2022'
 tech: ['PixiJS', 'JavaScript']
@@ -11,7 +11,7 @@ links:
   - label: Repositorio
     url: https://github.com/JulyAnAr88/Bachi-challenge
 embed:
-  url: https://html-classic.itch.zone/html/6394310/dist/index.html?v=1782887668
+  url: https://itch.io/embed-upload/6394310?color=333333
   gamePage: https://julyanar.itch.io/carrera-al-bachi
   title: Carrera al Bachi
 problema: Proyecto de práctica dentro de una capacitación en oficios de la economía del conocimiento orientada al desarrollo de videojuegos; el objetivo era producir un juego completo y jugable en el navegador.

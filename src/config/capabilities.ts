@@ -14,7 +14,7 @@ export interface Capability {
 export const CAPABILITIES: Capability[] = [
   {
     id: 'data-insights',
-    name: 'Data & Insights',
+    name: 'Datos y análisis',
     tagline: 'Convertir la información en comprensión.',
     bullets: [
       'Analítica y exploración de datos.',
@@ -25,7 +25,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: 'systems-automation',
-    name: 'Systems & Automation',
+    name: 'Sistemas y automatización',
     tagline: 'Conectar herramientas, procesos e ideas.',
     bullets: [
       'Desarrollo de aplicaciones y herramientas.',
@@ -37,7 +37,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: 'artificial-intelligence',
-    name: 'Artificial Intelligence',
+    name: 'Inteligencia artificial',
     tagline: 'Explorar nuevas formas de entender y crear.',
     bullets: [
       'Machine Learning.',
@@ -48,7 +48,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: 'research-development',
-    name: 'Research & Development',
+    name: 'Investigación y desarrollo',
     tagline: 'Experimentar, aprender y construir más allá de las suposiciones.',
     bullets: [
       'Prototipos y pruebas de concepto.',
@@ -59,7 +59,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: 'video-games',
-    name: 'Video Games & Interactive Experiences',
+    name: 'Videojuegos y experiencias interactivas',
     tagline: 'Crear mundos lúdicos y experiencias interactivas con sentido.',
     bullets: [
       'Diseño y desarrollo de videojuegos.',
