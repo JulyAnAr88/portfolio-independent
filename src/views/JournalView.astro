@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionEyebrow from '../components/brand/SectionEyebrow.astro';
+import ArticleCard from '../components/journal/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
+
+const posts = (await getCollection('journal', (p) => p.id.startsWith(`${lang}/`))).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+---
+
+<Base lang={lang} title={t.seo.journal.title} description={t.seo.journal.description}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="00" label={t.nav.journal} />
+      <h1 class="journal-title" data-reveal>{t.journal.h1}</h1>
+      <p class="lead" data-reveal>{t.journal.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      {
+        posts.length > 0 ? (
+          posts.map((post) => <ArticleCard post={post} lang={lang} />)
+        ) : (
+          <p class="journal-empty mono-note">{t.journal.empty}</p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .journal-title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .lead {
+    margin-top: var(--space-md);
+  }
+
+  .journal-empty {
+    padding-block: var(--space-xl);
+  }
+</style>

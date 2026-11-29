@@ -1,13 +1,16 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { CATEGORIES } from './config/navigation';
+import { CATEGORY_IDS } from './config/capabilities';
 
 /**
- * Colecciones de contenido. Los proyectos y publicaciones se agregan
- * como archivos Markdown en src/content/<coleccion>/.
+ * Colecciones de contenido, con subdirectorios por idioma:
+ *   src/content/projects/es/*.md  → español (raíz del sitio)
+ *   src/content/projects/en/*.md  → inglés (/en/)
+ * Convención: el nombre de archivo (slug) debe coincidir entre idiomas
+ * para que el toggle de idioma pueda enlazar la página equivalente.
  */
 
-const categoryEnum = z.enum(CATEGORIES);
+const categoryEnum = z.enum(CATEGORY_IDS);
 const statusEnum = z.enum(['publicado', 'experimental', 'en-desarrollo']);
 
 const projects = defineCollection({

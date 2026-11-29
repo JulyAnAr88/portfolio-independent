@@ -75,18 +75,47 @@ public/
 og-source.svg        Fuente vectorial de la imagen OG (regenerable)
 ```
 
+## Sitio bilingüe (ES/EN)
+
+- **Español** (principal): en la raíz — `/`, `/studio/`, `/projects/`…
+- **Inglés**: bajo `/en/` — `/en/`, `/en/studio/`, `/en/projects/`…
+- **Toggle** en el header (desktop y móvil): lleva de cada página a su
+  equivalente en el otro idioma.
+- SEO: `hreflang` + `x-default`, `og:locale` y sitemap con ambas versiones.
+
+### Dónde vive cada idioma
+
+| Qué | Dónde |
+|---|---|
+| Cadenas de la interfaz | `src/i18n/ui.ts` (diccionario `es` / `en`) |
+| Áreas de trabajo | `src/config/capabilities.ts` (objetos por idioma, `id` estable) |
+| Proyectos | `src/content/projects/es/*.md` y `src/content/projects/en/*.md` |
+| Journal | `src/content/journal/es/*.md` y `src/content/journal/en/*.md` |
+| Fundador | `src/config/site.ts` (`role` y `bio` por idioma) |
+
+### Convención clave: slugs idénticos
+
+El nombre de archivo (slug) de cada proyecto/publicación debe **coincidir
+entre idiomas** (p. ej. `carrera-al-bachi.md` en `es/` y en `en/`): es lo que
+permite que el toggle enlace la página equivalente. La categoría de los
+proyectos se guarda como `id` del área (`data-insights`,
+`systems-automation`, `artificial-intelligence`, `research-development`,
+`video-games`) y se muestra traducida automáticamente.
+
 ## Cómo editar contenido
 
 ### Agregar un proyecto
 
-Crear `src/content/projects/mi-proyecto.md`:
+Crear `src/content/projects/es/mi-proyecto.md` (y su versión
+`src/content/projects/en/mi-proyecto.md` con el **mismo nombre** si hay
+traducción):
 
 ```yaml
 ---
 title: Nombre del proyecto
 summary: "Resumen breve en una oración. Usar comillas si hay dos puntos."
-category: Data & Insights        # o Systems & Automation, Artificial Intelligence,
-                                 # Research & Development, Video Games & Interactive Experiences
+category: data-insights          # id del área: data-insights, systems-automation,
+                                 # artificial-intelligence, research-development, video-games
 status: publicado                # publicado | experimental | en-desarrollo
 year: '2026'                     # opcional
 tech: ['Python', 'PostgreSQL']   # opcional
@@ -111,13 +140,14 @@ La página de detalle se genera automáticamente en `/projects/mi-proyecto/`.
 
 ### Agregar una publicación al journal
 
-Crear `src/content/journal/mi-nota.md`:
+Crear `src/content/journal/es/mi-nota.md` (y su par en `en/` con el mismo
+nombre si corresponde):
 
 ```yaml
 ---
 title: Título
 description: Resumen para listados y SEO.
-category: Notas                 # Notas | Experimentos | Investigaciones | Aprendizajes
+category: Notas                 # texto libre (Notas | Experimentos | Investigaciones | Aprendizajes)
 pubDate: 2026-11-28
 tags: ['datos', 'ia']           # opcionales
 ---
@@ -194,11 +224,9 @@ bloquee la carpeta `_astro/`) y el workflow `.github/workflows/deploy.yml`.
   forma honesta. No hay métricas, clientes ni testimonios inventados.
 - **Journal**: arranca con una nota de apertura real; la colección ya soporta
   categorías, tags, fecha y tiempo de lectura.
-- **Idioma**: todo el contenido de la interfaz está en español (`lang="es"`).
-  Único texto en inglés: la cita de Madonna en la nota de apertura del
-  journal. Si más adelante se quiere versión bilingüe ES/EN con selector,
-  Astro 5 lo soporta de forma nativa (rutas `/es/` y `/en/` + opción `i18n`
-  en `astro.config.mjs`), sin dependencias nuevas.
+- **Idioma**: español principal (raíz) + versión inglesa completa bajo `/en/`
+  con toggle en el header. Único texto en inglés en la versión ES: el tagline
+  de marca *Knowledge is a journey.* y la cita de Madonna del journal.
 - **Despliegue**: preconfigurado para GitHub Pages como página de proyecto
   (`base` + enlaces base-aware + `.nojekyll` + workflow de Actions).
 - **Accesibilidad**: HTML semántico, skip link, foco visible, contraste
@@ -209,7 +237,6 @@ bloquee la carpeta `_astro/`) y el workflow `.github/workflows/deploy.yml`.
 
 ## Segunda iteración (pendiente)
 
-- Versión bilingüe (ES/EN).
 - Logo definitivo y variantes.
 - Proyectos reales nuevos y capturas por proyecto.
 - Endpoint de formulario o integración de email.

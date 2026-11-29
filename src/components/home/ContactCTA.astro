@@ -1,21 +1,24 @@
 ---
 import SectionEyebrow from '../brand/SectionEyebrow.astro';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
 <section class="section">
   <div class="wrap cta" data-reveal>
-    <SectionEyebrow index="05" label="Contacto" />
-    <p class="cta__quote">
-      Todo proyecto empieza en algún punto: una pregunta, un desafío o una idea
-      que vale la pena explorar.
-    </p>
-    <p class="cta__support">
-      Contanos qué estás pensando y lo exploramos juntos.
-    </p>
+    <SectionEyebrow index="05" label={t.sectionLabels.contacto} />
+    <p class="cta__quote">{t.cta.quote}</p>
+    <p class="cta__support">{t.cta.support}</p>
     <div class="cta__actions">
-      <a class="btn btn--primary" href={withBase('/contact/')}>Explorémoslo juntos</a>
-      <a class="btn btn--ghost" href={withBase('/projects/')}>Ver proyectos</a>
+      <a class="btn btn--primary" href={withLocale(lang, '/contact/')}>{t.cta.primary}</a>
+      <a class="btn btn--ghost" href={withLocale(lang, '/projects/')}>{t.cta.secondary}</a>
     </div>
   </div>
 </section>

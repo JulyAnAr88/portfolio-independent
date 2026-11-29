@@ -1,7 +1,7 @@
 ---
 title: Carrera al Bachi
 summary: "Videojuego de plataformas 2D jugable desde el navegador: llegar hasta la escuela sorteando obstáculos. Desarrollado con PixiJS."
-category: Videojuegos y experiencias interactivas
+category: video-games
 status: experimental
 year: '2022'
 tech: ['PixiJS', 'JavaScript']

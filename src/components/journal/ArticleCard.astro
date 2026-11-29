@@ -1,24 +1,28 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, readingTime } from '../../utils/content';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
 
 interface Props {
   post: CollectionEntry<'journal'>;
+  lang?: Lang;
 }
 
-const { post } = Astro.props;
+const { post, lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 const minutes = readingTime(post.body ?? '');
+const slug = post.id.split('/')[1];
 ---
 
 <article class="article-card" data-reveal>
   <div class="article-card__meta mono-note">
     <span>{post.data.category}</span>
-    <span>{formatDate(post.data.pubDate)}</span>
-    <span>{minutes} min de lectura</span>
+    <span>{formatDate(post.data.pubDate, lang)}</span>
+    <span>{minutes} {t.journal.readingTime}</span>
   </div>
   <h2 class="article-card__title">
-    <a href={withBase(`/journal/${post.id}/`)}>{post.data.title}</a>
+    <a href={withLocale(lang, `/journal/${slug}/`)}>{post.data.title}</a>
   </h2>
   <p class="article-card__desc">{post.data.description}</p>
   {

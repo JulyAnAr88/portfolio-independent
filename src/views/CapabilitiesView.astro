@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionEyebrow from '../components/brand/SectionEyebrow.astro';
+import { CAPABILITIES, CAPABILITIES_NOTE } from '../config/capabilities';
+import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
+---
+
+<Base lang={lang} title={t.seo.capabilities.title} description={t.seo.capabilities.description}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="00" label={t.sectionLabels.areas} />
+      <h1 class="areas-title" data-reveal>{t.capabilities.h1}</h1>
+      <p class="lead" data-reveal>{t.capabilities.lead}</p>
+      <p class="mono-note areas-note" data-reveal>{CAPABILITIES_NOTE[lang]}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="capabilities">
+        {
+          CAPABILITIES.map((area, i) => (
+            <article class="capability" id={area.id} data-reveal>
+              <header class="capability__head">
+                <span class="capability__index mono-note">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h2 class="capability__name">{area[lang].name}</h2>
+                  <p class="capability__tagline">{area[lang].tagline}</p>
+                </div>
+              </header>
+              <ul class="capability__bullets">
+                {area[lang].bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .areas-title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .lead {
+    margin-top: var(--space-md);
+  }
+
+  .areas-note {
+    margin-top: var(--space-lg);
+    letter-spacing: 0.06em;
+    max-width: 70ch;
+  }
+
+  .capabilities {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .capability {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .capability__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .capability__index {
+    color: var(--accent);
+    letter-spacing: 0.2em;
+  }
+
+  .capability__name {
+    font-size: var(--text-xl);
+  }
+
+  .capability__tagline {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin-top: var(--space-2xs);
+  }
+
+  .capability__bullets {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-md);
+  }
+
+  .capability__bullets li {
+    padding-left: 1.4em;
+    position: relative;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .capability__bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 0.4em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (min-width: 820px) {
+    .capability__bullets {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

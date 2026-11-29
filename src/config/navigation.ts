@@ -1,20 +1,11 @@
-/** Navegación principal. El logo siempre vuelve al inicio. */
+/** Navegación principal. El logo siempre vuelve al inicio. Claves de etiqueta en i18n/ui. */
 export const NAV_LINKS = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Estudio', href: '/studio/' },
-  { label: 'Áreas', href: '/capabilities/' },
-  { label: 'Proyectos', href: '/projects/' },
-  { label: 'Journal', href: '/journal/' },
-  { label: 'Contacto', href: '/contact/' },
+  { key: 'inicio', href: '/' },
+  { key: 'estudio', href: '/studio/' },
+  { key: 'areas', href: '/capabilities/' },
+  { key: 'proyectos', href: '/projects/' },
+  { key: 'journal', href: '/journal/' },
+  { key: 'contacto', href: '/contact/' },
 ] as const;
 
-/** Categorías de área de trabajo (compartidas por capacidades y proyectos). */
-export const CATEGORIES = [
-  'Datos y análisis',
-  'Sistemas y automatización',
-  'Inteligencia artificial',
-  'Investigación y desarrollo',
-  'Videojuegos y experiencias interactivas',
-] as const;
-
-export type Category = (typeof CATEGORIES)[number];
+export type NavKey = (typeof NAV_LINKS)[number]['key'];

@@ -4,24 +4,28 @@
  * cuando la persona lo inicia (mejor rendimiento y menos distracción).
  * El marco se integra a la identidad ASTRYON.
  */
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+
 interface Props {
   src: string;
   gamePage: string;
   title: string;
+  lang?: Lang;
 }
 
-const { src, gamePage, title } = Astro.props;
+const { src, gamePage, title, lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
 <figure class="itch-embed">
   <div class="itch-embed__frame" data-itch-frame>
     <button type="button" class="itch-embed__start" data-itch-start data-src={src}>
-      <span class="itch-embed__run mono-note" aria-hidden="true">▶ EJECUTAR DEMO</span>
-      <span class="mono-note">El juego se carga desde itch.io al iniciarlo</span>
+      <span class="itch-embed__run mono-note" aria-hidden="true">{t.projects.itchRun}</span>
+      <span class="mono-note">{t.projects.itchHint}</span>
     </button>
   </div>
   <figcaption class="itch-embed__caption mono-note">
-    <a href={gamePage} target="_blank" rel="noopener noreferrer">{title} — jugar en itch.io ↗</a>
+    <a href={gamePage} target="_blank" rel="noopener noreferrer">{title}{t.projects.itchCaptionSuffix} ↗</a>
   </figcaption>
 </figure>
 

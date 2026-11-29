@@ -1,27 +1,26 @@
 ---
 import SectionEyebrow from '../brand/SectionEyebrow.astro';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
 <section class="section">
   <div class="wrap philosophy" data-reveal>
     <div class="philosophy__main">
-      <SectionEyebrow index="01" label="Filosofía" />
-      <p class="philosophy__statement">
-        Todo descubrimiento significativo comienza con una pregunta. Observamos,
-        investigamos y conectamos ideas para comprender problemas complejos y
-        transformar el conocimiento en soluciones útiles.
-      </p>
-      <p class="philosophy__support">
-        Creemos que el conocimiento no simplemente se acumula: se explora, se
-        cuestiona, se conecta y se transforma en algo significativo. ASTRYON opera
-        como un observatorio del conocimiento: un lugar desde el cual mirar
-        problemas, descubrir patrones y construir nuevas posibilidades.
-      </p>
-      <a class="link-arrow" href={withBase('/studio/')}>Conocer el estudio</a>
+      <SectionEyebrow index="01" label={t.sectionLabels.filosofia} />
+      <p class="philosophy__statement">{t.philosophy.statement}</p>
+      <p class="philosophy__support">{t.philosophy.support}</p>
+      <a class="link-arrow" href={withLocale(lang, '/studio/')}>{t.philosophy.link}</a>
     </div>
     <p class="philosophy__marginalia mono-note" aria-hidden="true">
-      EXPLORAR — COMPRENDER — TRANSFORMAR
+      {t.philosophy.marginalia}
     </p>
   </div>
 </section>

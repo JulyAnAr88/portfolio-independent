@@ -2,25 +2,28 @@
 import SectionEyebrow from '../brand/SectionEyebrow.astro';
 import type { CollectionEntry } from 'astro:content';
 import ProjectCard from '../projects/ProjectCard.astro';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
+  lang?: Lang;
 }
 
-const { projects } = Astro.props;
+const { projects, lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
 <section class="section">
   <div class="wrap" data-reveal>
-    <SectionEyebrow index="03" label="Proyectos" />
+    <SectionEyebrow index="03" label={t.sectionLabels.proyectos} />
     <div class="featured-head">
-      <h2 class="section-title">Trabajos y experimentos seleccionados</h2>
-      <a class="link-arrow" href={withBase('/projects/')}>Ver todos los proyectos</a>
+      <h2 class="section-title">{t.featured.title}</h2>
+      <a class="link-arrow" href={withLocale(lang, '/projects/')}>{t.featured.link}</a>
     </div>
 
     <div class="featured-grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
     </div>
   </div>
 </section>

@@ -2,8 +2,15 @@
 import AstryonSymbol from '../brand/AstryonSymbol.astro';
 import { SITE, SOCIALS } from '../../config/site';
 import { NAV_LINKS } from '../../config/navigation';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
 
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -19,13 +26,13 @@ const year = new Date().getFullYear();
         <p class="site-footer__desc">{SITE.shortDescription}</p>
       </div>
 
-      <nav class="site-footer__nav" aria-label="Explorar el sitio">
-        <h2 class="site-footer__heading">Explorar</h2>
+      <nav class="site-footer__nav" aria-label={t.footer.explore}>
+        <h2 class="site-footer__heading">{t.footer.explore}</h2>
         <ul>
           {
             NAV_LINKS.map((link) => (
               <li>
-                <a href={withBase(link.href)}>{link.label}</a>
+                <a href={withLocale(lang, link.href)}>{t.nav[link.key]}</a>
               </li>
             ))
           }
@@ -33,7 +40,7 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="site-footer__channels">
-        <h2 class="site-footer__heading">Canales</h2>
+        <h2 class="site-footer__heading">{t.footer.channels}</h2>
         <ul>
           <li>
             <a href={`mailto:${SITE.email}`} rel="noopener">{SITE.email}</a>
@@ -53,7 +60,7 @@ const year = new Date().getFullYear();
 
     <div class="site-footer__bottom">
       <p>© {year} {SITE.name} · {SITE.location}</p>
-      <p class="mono-note">{SITE.tagline} — sitio estático construido con Astro</p>
+      <p class="mono-note">{SITE.tagline} — {t.footer.staticNote}</p>
     </div>
   </div>
 </footer>

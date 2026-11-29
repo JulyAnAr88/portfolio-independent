@@ -1,29 +1,28 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { categoryLabel } from '../../config/capabilities';
+import { withLocale } from '../../utils/paths';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  lang?: Lang;
 }
 
-const { project } = Astro.props;
+const { project, lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 const { title, summary, category, status, tech, links } = project.data;
-
-const STATUS_LABELS: Record<string, string> = {
-  'publicado': 'Publicado',
-  'experimental': 'Experimental',
-  'en-desarrollo': 'En desarrollo',
-};
+const slug = project.id.split('/')[1];
 ---
 
-<article class="project-card" data-reveal>
+<article class="project-card" data-reveal data-category-id={category}>
   <div class="project-card__meta">
-    <span class="mono-note project-card__category" data-category>{category}</span>
-    <span class="status-tag" data-status={status}>{STATUS_LABELS[status] ?? status}</span>
+    <span class="mono-note project-card__category" data-category>{categoryLabel(category, lang)}</span>
+    <span class="status-tag" data-status={status}>{t.status[status]}</span>
   </div>
 
   <h3 class="project-card__title">
-    <a href={withBase(`/projects/${project.id}/`)}>{title}</a>
+    <a href={withLocale(lang, `/projects/${slug}/`)}>{title}</a>
   </h3>
 
   <p class="project-card__summary">{summary}</p>
@@ -31,8 +30,8 @@ const STATUS_LABELS: Record<string, string> = {
   {
     tech.length > 0 && (
       <p class="project-card__tech mono-note">
-        {tech.map((t, i) => (
-          <>{i > 0 && ' · '}{t}</>
+        {tech.map((x, i) => (
+          <>{i > 0 && ' · '}{x}</>
         ))}
       </p>
     )
@@ -46,8 +45,11 @@ const STATUS_LABELS: Record<string, string> = {
             {link.label} <span aria-hidden="true">↗</span>
           </a>
         ))}
-        <a href={withBase(`/projects/${project.id}/`)} class="project-card__link project-card__link--detail">
-          Detalle →
+        <a
+          href={withLocale(lang, `/projects/${slug}/`)}
+          class="project-card__link project-card__link--detail"
+        >
+          {t.featured.detail} →
         </a>
       </div>
     )

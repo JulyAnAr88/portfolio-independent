@@ -1,0 +1,325 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionEyebrow from '../components/brand/SectionEyebrow.astro';
+import { SITE, SOCIALS } from '../config/site';
+import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
+const f = t.contact.form;
+---
+
+<Base lang={lang} title={t.seo.contact.title} description={t.seo.contact.description}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="00" label={t.sectionLabels.contacto} />
+      <h1 class="contact-title" data-reveal>{t.contact.h1}</h1>
+      <p class="lead" data-reveal>{t.contact.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <!-- Canales directos -->
+      <div class="channels" data-reveal>
+        <h2 class="channels__heading mono-note">{t.contact.channelsHeading}</h2>
+        <ul class="channels__list">
+          <li>
+            <span class="mono-note channels__label">{f.email}</span>
+            <a href={`mailto:${SITE.email}`} rel="noopener">{SITE.email}</a>
+          </li>
+          {
+            SOCIALS.map((social) => (
+              <li>
+                <span class="mono-note channels__label">{social.label.toUpperCase()}</span>
+                <a href={social.url} target="_blank" rel="noopener noreferrer">
+                  {social.handle} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mono-note channels__location">
+          {SITE.location} · {t.contact.locationNote}
+        </p>
+      </div>
+
+      <!-- Formulario -->
+      <form class="form" novalidate data-contact-form data-email={SITE.email} data-reveal
+        data-msg-nombre={f.errors.nombre}
+        data-msg-email={f.errors.email}
+        data-msg-asunto={f.errors.asunto}
+        data-msg-mensaje={f.errors.mensaje}
+        data-msg-invalid={f.statusInvalid}
+        data-msg-opening={f.statusOpening}
+      >
+        <div class="form__field">
+          <label for="nombre">{f.nombre}</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="name" minlength="2" />
+          <p class="form__error mono-note" data-error-for="nombre" hidden></p>
+        </div>
+
+        <div class="form__field">
+          <label for="email">{f.email}</label>
+          <input type="email" id="email" name="email" required autocomplete="email" />
+          <p class="form__error mono-note" data-error-for="email" hidden></p>
+        </div>
+
+        <div class="form__field">
+          <label for="asunto">{f.asunto}</label>
+          <select id="asunto" name="asunto" required>
+            <option value="" disabled selected>{f.asuntoPlaceholder}</option>
+            {f.subjects.map((option) => <option value={option}>{option}</option>)}
+          </select>
+          <p class="form__error mono-note" data-error-for="asunto" hidden></p>
+        </div>
+
+        <div class="form__field">
+          <label for="mensaje">{f.mensaje}</label>
+          <textarea id="mensaje" name="mensaje" rows="6" required minlength="10"></textarea>
+          <p class="form__error mono-note" data-error-for="mensaje" hidden></p>
+        </div>
+
+        <!-- Honeypot anti-spam: campo oculto para personas, los bots lo completan -->
+        <div class="form__hp" aria-hidden="true">
+          <label for="sitio-web">{f.honeypotLabel}</label>
+          <input type="text" id="sitio-web" name="sitio_web" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn--primary form__submit">{f.submit}</button>
+
+        <p class="form__status mono-note" data-form-status role="status" aria-live="polite"></p>
+        <p class="form__privacy mono-note">{f.privacy}</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const emailField = form.querySelector<HTMLInputElement>('#email')!;
+
+    const msg = (key: string): string => form!.dataset[`msg${key}`] ?? '';
+
+    function showError(name: string, show: boolean) {
+      const error = form!.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      const field = form!.querySelector<HTMLElement>(`#${name}`);
+      if (error) {
+        error.hidden = !show;
+        error.textContent = show ? msg(name.charAt(0).toUpperCase() + name.slice(1)) : '';
+      }
+      field?.setAttribute('aria-invalid', String(show));
+    }
+
+    function validate(): boolean {
+      let valid = true;
+      const nombre = form!.querySelector<HTMLInputElement>('#nombre')!;
+      const asunto = form!.querySelector<HTMLSelectElement>('#asunto')!;
+      const mensaje = form!.querySelector<HTMLTextAreaElement>('#mensaje')!;
+
+      const checks: Array<[string, boolean]> = [
+        ['nombre', nombre.value.trim().length >= 2],
+        ['email', emailField.checkValidity() && emailField.value.trim().length > 3],
+        ['asunto', asunto.value !== ''],
+        ['mensaje', mensaje.value.trim().length >= 10],
+      ];
+
+      checks.forEach(([name, ok]) => {
+        showError(name, !ok);
+        if (!ok) valid = false;
+      });
+
+      return valid;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      // Honeypot: si el campo oculto trae contenido, no hacemos nada.
+      const hp = form!.querySelector<HTMLInputElement>('#sitio-web')!;
+      if (hp.value !== '') return;
+
+      status.textContent = '';
+      if (!validate()) {
+        status.textContent = form!.dataset.msgInvalid ?? '';
+        return;
+      }
+
+      const nombre = form!.querySelector<HTMLInputElement>('#nombre')!.value.trim();
+      const asunto = form!.querySelector<HTMLSelectElement>('#asunto')!.value;
+      const mensaje = form!.querySelector<HTMLTextAreaElement>('#mensaje')!.value.trim();
+
+      const subject = `[ASTRYON] ${asunto} — ${nombre}`;
+      const body = ['Nombre: ' + nombre, 'Email: ' + emailField.value.trim(), '', mensaje].join(
+        '\n'
+      );
+
+      const mailto =
+        'mailto:' +
+        form!.dataset.email +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body);
+
+      status.textContent = form!.dataset.msgOpening ?? '';
+      window.location.href = mailto;
+    });
+  }
+</script>
+
+<style>
+  .contact-title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .lead {
+    margin-top: var(--space-md);
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  /* ---- Canales ---- */
+  .channels__heading {
+    color: var(--accent);
+    letter-spacing: 0.22em;
+    margin-bottom: var(--space-md);
+  }
+
+  .channels__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .channels__list li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    align-items: baseline;
+    gap: var(--space-sm);
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .channels__list a {
+    color: var(--text);
+    text-decoration-color: var(--line-strong);
+    overflow-wrap: anywhere;
+  }
+
+  .channels__list a:hover {
+    color: var(--interactive-strong);
+  }
+
+  .channels__label {
+    letter-spacing: 0.16em;
+  }
+
+  .channels__location {
+    margin-top: var(--space-md);
+    opacity: 0.85;
+  }
+
+  /* ---- Formulario ---- */
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .form__field label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .form__field input,
+  .form__field select,
+  .form__field textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 0.75em 1em;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+
+  .form__field select {
+    color: var(--text);
+  }
+
+  .form__field select:invalid {
+    color: var(--text-muted);
+  }
+
+  .form__field input:focus,
+  .form__field select:focus,
+  .form__field textarea:focus {
+    outline: none;
+    border-color: var(--interactive);
+  }
+
+  .form__field [aria-invalid='true'] {
+    border-color: #d06a6a;
+  }
+
+  .form__field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .form__error {
+    color: #d08a8a;
+  }
+
+  .form__hp {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .form__submit {
+    align-self: flex-start;
+  }
+
+  .form__status {
+    min-height: 1.2em;
+    color: var(--interactive);
+  }
+
+  .form__privacy {
+    opacity: 0.75;
+    max-width: 52ch;
+  }
+
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-3xl);
+    }
+  }
+</style>

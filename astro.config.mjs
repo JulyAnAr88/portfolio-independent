@@ -30,6 +30,12 @@ export default defineConfig({
   site: SITE_URL,
   base: BASE,
   integrations: [sitemap()],
+  // i18n nativo: español (por defecto) en la raíz, inglés bajo /en/.
+  // La estructura de carpetas en src/pages/ ya respeta este esquema.
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+  },
   build: {
     format: 'directory',
   },

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Philosophy from '../components/home/Philosophy.astro';
+import CapabilitiesOverview from '../components/home/CapabilitiesOverview.astro';
+import FeaturedProjects from '../components/home/FeaturedProjects.astro';
+import Process from '../components/home/Process.astro';
+import ContactCTA from '../components/home/ContactCTA.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
+
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`)))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: t.seo.home.description,
+  inLanguage: lang,
+};
+---
+
+<Base lang={lang} title={t.seo.home.title} description={t.seo.home.description} structuredData={structuredData}>
+  <Hero lang={lang} />
+  <Philosophy lang={lang} />
+  <CapabilitiesOverview lang={lang} />
+  <FeaturedProjects projects={projects} lang={lang} />
+  <Process lang={lang} />
+  <ContactCTA lang={lang} />
+</Base>

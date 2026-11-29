@@ -1,120 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
-import { formatDate, readingTime } from '../../utils/content';
-import { withBase } from '../../utils/paths';
-import { SITE } from '../../config/site';
+import { getCollection } from 'astro:content';
+import ArticleView from '../../views/ArticleView.astro';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('journal');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
+  const posts = await getCollection('journal', (p) => p.id.startsWith('es/'));
+  return posts.map((entry) => ({
+    params: { slug: entry.id.split('/')[1] },
+    props: { entry },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-
-const minutes = readingTime(post.body ?? '');
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: post.data.title,
-  description: post.data.description,
-  datePublished: post.data.pubDate.toISOString(),
-  author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-  inLanguage: 'es',
-};
+const { entry } = Astro.props as { entry: Awaited<ReturnType<typeof getCollection>>[number] };
 ---
 
-<Base
-  title={post.data.title}
-  description={post.data.description}
-  theme="parchment"
-  structuredData={structuredData}
->
-  <article class="section">
-    <div class="wrap wrap--narrow">
-      <p class="mono-note">
-        <a class="back" href={withBase('/journal/')}>← Journal</a>
-      </p>
-
-      <header class="article-head" data-reveal>
-        <p class="article-head__meta mono-note">
-          <span class="article-head__category">{post.data.category}</span>
-          <span>{formatDate(post.data.pubDate)}</span>
-          <span>{minutes} min de lectura</span>
-        </p>
-        <h1 class="article-head__title">{post.data.title}</h1>
-        <p class="article-head__desc">{post.data.description}</p>
-      </header>
-
-      <hr class="hairline" />
-
-      <div class="prose article-body">
-        <Content />
-      </div>
-
-      {
-        post.data.tags.length > 0 && (
-          <p class="article-tags mono-note">
-            {post.data.tags.map((tag) => `#${tag}`).join(' · ')}
-          </p>
-        )
-      }
-    </div>
-  </article>
-</Base>
-
-<style>
-  .back {
-    color: var(--text-muted);
-    text-decoration: none;
-  }
-
-  .back:hover {
-    color: var(--text);
-  }
-
-  .article-head {
-    margin-top: var(--space-lg);
-    margin-bottom: var(--space-lg);
-  }
-
-  .article-head__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-  }
-
-  .article-head__category {
-    color: var(--accent);
-  }
-
-  .article-head__title {
-    font-size: var(--text-3xl);
-    margin-top: var(--space-md);
-  }
-
-  .article-head__desc {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: var(--text-lg);
-    color: var(--text-muted);
-    margin-top: var(--space-md);
-    max-width: 52ch;
-  }
-
-  .article-body {
-    padding-top: var(--space-lg);
-  }
-
-  .article-tags {
-    margin-top: var(--space-xl);
-    opacity: 0.8;
-  }
-</style>
+<ArticleView entry={entry} lang="es" />

@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionEyebrow from '../components/brand/SectionEyebrow.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { CAPABILITIES } from '../config/capabilities';
+import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
+
+const projects = (await getCollection('projects', (p) => p.id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Base lang={lang} title={t.seo.projects.title} description={t.seo.projects.description}>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <SectionEyebrow index="00" label={t.sectionLabels.proyectos} />
+      <h1 class="projects-title" data-reveal>{t.projects.h1}</h1>
+      <p class="lead" data-reveal>{t.projects.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <!-- Filtros por categoría (mejora progresiva: sin JS, se ven todos) -->
+      <div class="filters" role="group" aria-label={t.a11y.filterGroup} data-reveal>
+        <button type="button" class="filters__btn is-active" data-filter="*" aria-pressed="true">
+          {t.projects.filterAll}
+        </button>
+        {
+          CAPABILITIES.map((area) => (
+            <button type="button" class="filters__btn" data-filter={area.id} aria-pressed="false">
+              {area[lang].name}
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="filters__empty mono-note" data-filter-empty hidden>{t.projects.empty}</p>
+
+      <div class="grid" data-projects-grid>
+        {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-projects-grid] > article');
+  const empty = document.querySelector('[data-filter-empty]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter ?? '*';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === '*' || card.dataset.categoryId === filter;
+        card.style.display = show ? '' : 'none';
+        if (show) visible += 1;
+      });
+
+      if (empty) empty.hidden = visible > 0;
+    });
+  });
+</script>
+
+<style>
+  .projects-title {
+    font-size: var(--text-3xl);
+    margin-top: var(--space-xs);
+  }
+
+  .lead {
+    margin-top: var(--space-md);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xl);
+  }
+
+  .filters__btn {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 0.45em 1em;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+
+  .filters__btn:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .filters__btn.is-active {
+    color: var(--accent-ink);
+    background: var(--accent-decor);
+    border-color: var(--accent-decor);
+  }
+
+  .filters__empty {
+    margin-bottom: var(--space-lg);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

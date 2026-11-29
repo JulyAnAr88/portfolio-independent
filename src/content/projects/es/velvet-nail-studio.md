@@ -1,7 +1,7 @@
 ---
 title: VELVET — Nail Studio
 summary: "Sitio estático para un nail studio con calculadora de presupuestos configurable: los precios y el contacto se editan en archivos JSON sin tocar código."
-category: Sistemas y automatización
+category: systems-automation
 status: en-desarrollo
 tech: ['HTML', 'CSS', 'JavaScript', 'JSON']
 links:

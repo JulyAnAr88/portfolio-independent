@@ -1,7 +1,7 @@
 ---
 title: Portfolio personal — primera versión
 summary: "Primera versión del sitio personal: CV interactivo, proyectos por área y contacto, construido sin frameworks como sitio estático."
-category: Sistemas y automatización
+category: systems-automation
 status: publicado
 tech: ['HTML', 'CSS', 'JavaScript']
 links:

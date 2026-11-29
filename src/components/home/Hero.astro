@@ -1,11 +1,19 @@
 ---
 import AstryonSymbol from '../brand/AstryonSymbol.astro';
 import CelestialDiagram from '../brand/CelestialDiagram.astro';
-import { SITE, BRAND_PHRASES } from '../../config/site';
-import { withBase } from '../../utils/paths';
+import { SITE } from '../../config/site';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
-<section class="hero" aria-label="Presentación de {SITE.name}">
+<section class="hero" aria-label={`${SITE.name} — ${t.nav.inicio}`}>
   <!-- Diagrama astronómico de fondo: solo decorativo -->
   <div class="hero__bg" aria-hidden="true">
     <CelestialDiagram class="hero__diagram hero__diagram--main" />
@@ -15,29 +23,22 @@ import { withBase } from '../../utils/paths';
   <div class="wrap hero__content">
     <AstryonSymbol size={112} class="hero__symbol" data-reveal />
 
-    <p class="hero__eyebrow" data-reveal>
-      ESTUDIO INDEPENDIENTE · DATOS — TECNOLOGÍA — INTELIGENCIA
-    </p>
+    <p class="hero__eyebrow" data-reveal>{t.hero.eyebrow}</p>
 
     <h1 class="hero__title" data-reveal>{SITE.name}</h1>
 
     <p class="hero__tagline" data-reveal>{SITE.tagline}</p>
 
-    <p class="hero__desc" data-reveal>
-      Un estudio independiente que explora la intersección entre datos,
-      tecnología e inteligencia.
-    </p>
+    <p class="hero__desc" data-reveal>{t.hero.description}</p>
 
     <div class="hero__ctas" data-reveal>
-      <a class="btn btn--primary" href={withBase('/projects/')}>Explorar proyectos</a>
-      <a class="btn btn--ghost" href={withBase('/contact/')}>Conversemos</a>
+      <a class="btn btn--primary" href={withLocale(lang, '/projects/')}>{t.hero.primaryCta}</a>
+      <a class="btn btn--ghost" href={withLocale(lang, '/contact/')}>{t.hero.secondaryCta}</a>
     </div>
   </div>
 
   <div class="hero__strip" aria-hidden="true">
-    <div class="wrap mono-note">
-      {BRAND_PHRASES[1]} — {BRAND_PHRASES[2]}
-    </div>
+    <div class="wrap mono-note">{t.hero.strip}</div>
   </div>
 </section>
 

@@ -2,64 +2,108 @@
 import AstryonSymbol from '../brand/AstryonSymbol.astro';
 import { SITE } from '../../config/site';
 import { NAV_LINKS } from '../../config/navigation';
-import { withBase, BASE } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { toggleLocalePath, withLocale, BASE } from '../../utils/paths';
 
-const route =
-  Astro.url.pathname.replace(/\/+$/, '').startsWith(BASE) && BASE
-    ? Astro.url.pathname.replace(/\/+$/, '').slice(BASE.length) || '/'
-    : Astro.url.pathname.replace(/\/+$/, '') || '/';
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
+
+// Ruta sin base ni prefijo de idioma, para estado activo y toggle
+const cleanRoute = (() => {
+  let route = Astro.url.pathname.replace(/\/+$/, '') || '/';
+  if (BASE && (route === BASE || route.startsWith(`${BASE}/`))) {
+    route = route.slice(BASE.length) || '/';
+  }
+  if (route === '/en' || route.startsWith('/en/')) {
+    route = route.slice(3) || '/';
+  }
+  return route;
+})();
+
 const isActive = (href: string) => {
   const normalized = href.replace(/\/+$/, '') || '/';
-  return route === normalized;
+  return cleanRoute === normalized;
 };
+
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const toggleHref = toggleLocalePath(Astro.url.pathname, otherLang);
+const toggleLabel = otherLang.toUpperCase();
+const MENU_ID = 'menu-movil';
 ---
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href={withBase('/')} aria-label={`${SITE.name} — Inicio`}>
+    <a class="brand" href={withLocale(lang, '/')} aria-label={`${SITE.name} — ${t.nav.inicio}`}>
       <AstryonSymbol size={30} variant="mark" />
       <span class="brand__name">{SITE.name}</span>
     </a>
 
-    <nav class="site-nav" aria-label="Navegación principal">
+    <nav class="site-nav" aria-label={t.a11y.mainNav}>
       {
         NAV_LINKS.map((link) => (
           <a
-            href={withBase(link.href)}
+            href={withLocale(lang, link.href)}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={['site-nav__link', { 'is-active': isActive(link.href) }]}
           >
-            {link.label}
+            {t.nav[link.key]}
           </a>
         ))
       }
+      <a
+        class="lang-toggle"
+        href={toggleHref}
+        hreflang={otherLang}
+        aria-label={t.a11y.switchTo}
+        lang={otherLang}
+      >
+        {toggleLabel}
+      </a>
     </nav>
 
-    <button
-      type="button"
-      class="burger"
-      aria-expanded="false"
-      aria-controls="menu-movil"
-      data-menu-toggle
-    >
-      <span class="burger__bar"></span>
-      <span class="burger__bar"></span>
-      <span class="burger__bar"></span>
-      <span class="visually-hidden">Abrir menú</span>
-    </button>
+    <div class="header-actions">
+      <a
+        class="lang-toggle lang-toggle--mobile"
+        href={toggleHref}
+        hreflang={otherLang}
+        aria-label={t.a11y.switchTo}
+        lang={otherLang}
+      >
+        {toggleLabel}
+      </a>
+
+      <button
+        type="button"
+        class="burger"
+        aria-expanded="false"
+        aria-controls={MENU_ID}
+        data-menu-toggle
+        data-label-open={t.a11y.openMenu}
+        data-label-close={t.a11y.closeMenu}
+      >
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+        <span class="visually-hidden">{t.a11y.openMenu}</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <!-- Menú móvil: panel completo, enlaces numerados -->
-<div class="menu" id="menu-movil" hidden>
-  <nav class="menu__nav wrap" aria-label="Menú">
+<div class="menu" id={MENU_ID} hidden>
+  <nav class="menu__nav wrap" aria-label={t.a11y.mainNav}>
     <ol class="menu__list">
       {
         NAV_LINKS.map((link, i) => (
           <li class="menu__item">
-            <a href={withBase(link.href)} class="menu__link" data-menu-link>
+            <a href={withLocale(lang, link.href)} class="menu__link" data-menu-link>
               <span class="menu__index">{String(i + 1).padStart(2, '0')}</span>
-              {link.label}
+              {t.nav[link.key]}
             </a>
           </li>
         ))
@@ -131,6 +175,33 @@ const isActive = (href: string) => {
   .site-nav__link.is-active {
     color: var(--accent);
     border-bottom-color: var(--accent-decor);
+  }
+
+  /* ---- Toggle de idioma ---- */
+  .lang-toggle {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    padding: 0.4em 0.95em;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+      background-color var(--dur) var(--ease);
+  }
+
+  .lang-toggle:hover {
+    color: var(--accent-ink);
+    background: var(--accent-decor);
+    border-color: var(--accent-decor);
+  }
+
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
   }
 
   /* ---- Botón hamburguesa ---- */
@@ -227,6 +298,7 @@ const isActive = (href: string) => {
       display: flex;
     }
 
+    .lang-toggle--mobile,
     .burger {
       display: none;
     }
@@ -241,7 +313,11 @@ const isActive = (href: string) => {
     if (!toggle || !menu) return;
     toggle.setAttribute('aria-expanded', String(open));
     const label = toggle.querySelector('.visually-hidden');
-    if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    if (label) {
+      label.textContent = open
+        ? toggle.dataset.labelClose ?? 'Close menu'
+        : toggle.dataset.labelOpen ?? 'Open menu';
+    }
     if (open) {
       menu.removeAttribute('hidden');
       document.body.style.overflow = 'hidden';

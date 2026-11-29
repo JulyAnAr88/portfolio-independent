@@ -1,25 +1,33 @@
 ---
 import SectionEyebrow from '../brand/SectionEyebrow.astro';
 import { CAPABILITIES } from '../../config/capabilities';
-import { withBase } from '../../utils/paths';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
+import { withLocale } from '../../utils/paths';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
 <section class="section">
   <div class="wrap" data-reveal>
-    <SectionEyebrow index="02" label="Áreas de trabajo" />
+    <SectionEyebrow index="02" label={t.sectionLabels.areas} />
     <div class="areas-head">
-      <h2 class="section-title">Cinco disciplinas, una misma mirada</h2>
-      <a class="link-arrow" href={withBase('/capabilities/')}>Ver áreas en detalle</a>
+      <h2 class="section-title">{t.areasHome.title}</h2>
+      <a class="link-arrow" href={withLocale(lang, '/capabilities/')}>{t.areasHome.link}</a>
     </div>
 
     <ul class="areas-list">
       {
         CAPABILITIES.map((area, i) => (
           <li class="areas-item">
-            <a class="areas-link" href={withBase(`/capabilities/#${area.id}`)}>
+            <a class="areas-link" href={withLocale(lang, `/capabilities/#${area.id}`)}>
               <span class="areas-index">{String(i + 1).padStart(2, '0')}</span>
-              <span class="areas-name">{area.name}</span>
-              <span class="areas-tagline">{area.tagline}</span>
+              <span class="areas-name">{area[lang].name}</span>
+              <span class="areas-tagline">{area[lang].tagline}</span>
               <span class="areas-arrow" aria-hidden="true">→</span>
             </a>
           </li>

@@ -1,23 +1,23 @@
 ---
 import SectionEyebrow from '../brand/SectionEyebrow.astro';
+import { getUI, type Lang, DEFAULT_LANG } from '../../i18n/ui';
 
-const STEPS = [
-  { name: 'Observar', gloss: 'Mirar el problema y sus datos con atención.' },
-  { name: 'Comprender', gloss: 'Entender el contexto antes de proponer.' },
-  { name: 'Explorar', gloss: 'Probar caminos, comparar enfoques y aprender.' },
-  { name: 'Construir', gloss: 'Armar la solución, por simple o compleja que sea.' },
-  { name: 'Refinar', gloss: 'Medir, pulir y mejorar de forma iterativa.' },
-];
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = getUI(lang);
 ---
 
 <section class="section">
   <div class="wrap" data-reveal>
-    <SectionEyebrow index="04" label="Proceso de trabajo" />
-    <h2 class="section-title process-title">Un método es un mapa, no una jaula</h2>
+    <SectionEyebrow index="04" label={t.sectionLabels.proceso} />
+    <h2 class="section-title process-title">{t.process.title}</h2>
 
     <ol class="process">
       {
-        STEPS.map((step, i) => (
+        t.process.steps.map((step, i) => (
           <li class="process__step">
             <span class="process__num mono-note">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="process__name">{step.name}</h3>

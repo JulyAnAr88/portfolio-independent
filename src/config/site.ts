@@ -6,7 +6,8 @@
 
 export const SITE = {
   name: 'ASTRYON STUDIO',
-  tagline: 'El conocimiento es un viaje.',
+  /** Frase de marca: se mantiene en inglés en ambas versiones del sitio. */
+  tagline: 'Knowledge is a journey.',
   shortDescription:
     'Estudio independiente que explora la intersección entre datos, tecnología e inteligencia.',
   description:
@@ -34,8 +35,14 @@ export const SOCIALS = [
 /** Fundador del estudio — datos reales del perfil de GitHub. */
 export const FOUNDER = {
   name: 'Julián Aragón',
-  role: 'Analista de datos · Profesor de matemática · Maestría en Ciencia de Datos',
-  bio: 'Analista de datos y profesor de matemática, en maestría de Ciencia de Datos (UADER + UNLu). Construye flujos de ETL, capas semánticas y tableros, y explora la intersección entre la ingeniería de datos, la analítica, el software y la IA.',
+  role: {
+    es: 'Analista de datos · Profesor de matemática · Maestría en Ciencia de Datos',
+    en: 'Data Analyst · Math Teacher · Master’s student in Data Science',
+  },
+  bio: {
+    es: 'Analista de datos y profesor de matemática, en maestría de Ciencia de Datos (UADER + UNLu). Construye flujos de ETL, capas semánticas y tableros, y explora la intersección entre la ingeniería de datos, la analítica, el software y la IA.',
+    en: 'Data analyst and math teacher, currently doing a Master’s degree in Data Science (UADER + UNLu). Builds ETL pipelines, semantic layers and dashboards, and explores the intersection of data engineering, analytics, software and AI.',
+  },
   links: {
     github: 'https://github.com/JulyAnAr88',
     linkedin: 'https://www.linkedin.com/in/juli%C3%A1n-arag%C3%B3n-73a061220/',
