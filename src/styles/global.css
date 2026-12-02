@@ -323,6 +323,39 @@ html:has([data-theme='parchment']) {
   background-color: var(--parchment);
 }
 
+/* ---------- Botón flotante de WhatsApp ---------- */
+.wsp-fab {
+  position: fixed;
+  left: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 80;
+  width: 3.4rem;
+  height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-decor);
+  color: var(--accent-ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(4, 10, 18, 0.35);
+  transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.wsp-fab svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.wsp-fab:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+[data-theme='parchment'] .wsp-fab {
+  box-shadow: 0 8px 20px rgba(16, 28, 45, 0.18);
+}
+
 /* ---------- Utilidades ---------- */
 .visually-hidden {
   position: absolute;

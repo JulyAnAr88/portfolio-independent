@@ -10,7 +10,7 @@ links:
 problema: A nail care and design business needed to showcase its services and let each client build her own budget, without relying on paid platforms or editing code for every price change.
 enfoque: Static single-page website with a price calculator combining techniques, decorations and removals. All business information (prices, contact, gallery) lives in JSON files designed to be edited without technical knowledge.
 featured: false
-order: 3
+order: 4
 ---
 
 Static website for **VELVET**, a nail care, design and beautification brand.

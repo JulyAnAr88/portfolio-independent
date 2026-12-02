@@ -1,10 +1,11 @@
-# ASTRYON STUDIO — Sitio web
+# Julián Aragón — Portfolio web
 
 > *Knowledge is a journey.*
 
-Sitio web institucional y portfolio de **ASTRYON STUDIO**, un estudio
-independiente que explora la intersección entre datos, tecnología e
-inteligencia.
+Portfolio personal de **Julián Aragón**: analista de datos, profesor de
+matemática y desarrollador independiente. El diseño y la arquitectura
+provenen del brief de ASTRYON STUDIO, adaptados a una marca personal:
+datos, tecnología e inteligencia aplicados a problemas reales.
 
 Sitio estático, multipágina, en español, con arquitectura preparada para
 agregar inglés en una segunda etapa.
@@ -181,6 +182,10 @@ El proyecto viene preconfigurado para publicarse como **página de proyecto**:
 https://julyanar88.github.io/astryon-studio/
 ```
 
+> Nota: si el repo se renombra (p. ej. a `portfolio`), ajustar `BASE` en
+> `astro.config.mjs`, `SITE.url` en `src/config/site.ts` y la línea del
+> sitemap en `public/robots.txt`.
+
 Incluye: `base` configurado en `astro.config.mjs`, enlaces internos
 base-aware (helper `src/utils/paths.ts`), `.nojekyll` (evita que GitHub
 bloquee la carpeta `_astro/`) y el workflow `.github/workflows/deploy.yml`.
@@ -237,7 +242,8 @@ bloquee la carpeta `_astro/`) y el workflow `.github/workflows/deploy.yml`.
 
 ## Segunda iteración (pendiente)
 
-- Logo definitivo y variantes.
-- Proyectos reales nuevos y capturas por proyecto.
+- Logo definitivo y variantes (el símbolo actual es un placeholder).
+- Capturas adicionales del sistema de gimnasio si se quiere mostrar el portal de socios.
+- Reactivar el Journal (oculto de la navegación pero con sus rutas activas).
 - Endpoint de formulario o integración de email.
 - Analítica respetuosa con la privacidad, si se decide.

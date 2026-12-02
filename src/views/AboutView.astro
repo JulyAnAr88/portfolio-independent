@@ -2,9 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SectionEyebrow from '../components/brand/SectionEyebrow.astro';
 import ContactCTA from '../components/home/ContactCTA.astro';
-import { FOUNDER } from '../config/site';
 import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
-import { withLocale } from '../utils/paths';
 
 interface Props {
   lang?: Lang;
@@ -18,8 +16,12 @@ const t = getUI(lang);
   <section class="section">
     <div class="wrap wrap--narrow">
       <SectionEyebrow index="00" label={t.sectionLabels.estudio} />
-      <h1 class="studio-title" data-reveal>{t.studio.h1}</h1>
+      <h1 class="about-title" data-reveal>{t.studio.h1}</h1>
       <p class="lead" data-reveal>{t.studio.lead}</p>
+      <p class="mono-note about-now" data-reveal>
+        <span class="about-now__label">{t.studio.nowEyebrow}</span>
+        <span>{t.studio.now}</span>
+      </p>
     </div>
   </section>
 
@@ -79,41 +81,36 @@ const t = getUI(lang);
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap wrap--narrow founder" data-reveal>
-      <SectionEyebrow index="04" label={t.studio.founderEyebrow} />
-      <div class="founder__card">
-        <div>
-          <h2 class="founder__name">{FOUNDER.name}</h2>
-          <p class="founder__role mono-note">{FOUNDER.role[lang]}</p>
-        </div>
-        <p class="founder__bio">{FOUNDER.bio[lang]}</p>
-        <div class="founder__links">
-          <a class="link-arrow" href={FOUNDER.links.github} target="_blank" rel="noopener noreferrer">
-            {t.studio.founderLinks.github} ↗
-          </a>
-          <a class="link-arrow" href={FOUNDER.links.linkedin} target="_blank" rel="noopener noreferrer">
-            {t.studio.founderLinks.linkedin} ↗
-          </a>
-          <a class="link-arrow" href={FOUNDER.links.portfolio} target="_blank" rel="noopener noreferrer">
-            {t.studio.founderLinks.portfolio} ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <ContactCTA lang={lang} />
 </Base>
 
 <style>
-  .studio-title {
+  .about-title {
     font-size: var(--text-3xl);
     margin-top: var(--space-xs);
+    max-width: 24ch;
   }
 
   .lead {
     margin-top: var(--space-md);
+  }
+
+  .about-now {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: baseline;
+    margin-top: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .about-now__label {
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
   }
 
   /* ---- Diagrama del enfoque ---- */
@@ -197,37 +194,5 @@ const t = getUI(lang);
     color: var(--text-muted);
     font-size: var(--text-sm);
     max-width: 58ch;
-  }
-
-  /* ---- Fundador ---- */
-  .founder__card {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    padding: var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .founder__name {
-    font-size: var(--text-xl);
-  }
-
-  .founder__role {
-    margin-top: var(--space-2xs);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .founder__bio {
-    color: var(--text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .founder__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-lg);
   }
 </style>

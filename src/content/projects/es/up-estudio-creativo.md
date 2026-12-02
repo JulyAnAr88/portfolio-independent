@@ -10,7 +10,7 @@ links:
 problema: UP Estudio Creativo necesitaba una presencia web clara que mostrara sus planes de gestión de redes, sus servicios puntuales y su propuesta, con un canal de contacto inmediato y medible.
 enfoque: Diseño y desarrollo de una página única a medida, con navegación por secciones, presentación de planes y servicios, y botones de contacto directo por WhatsApp con mensajes pre-cargados según el plan o servicio elegido.
 featured: true
-order: 1
+order: 2
 ---
 
 Sitio web institucional y comercial desarrollado a medida para **UP Estudio

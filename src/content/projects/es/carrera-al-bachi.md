@@ -16,8 +16,8 @@ embed:
   title: Carrera al Bachi
 problema: Proyecto de práctica dentro de una capacitación en oficios de la economía del conocimiento orientada al desarrollo de videojuegos; el objetivo era producir un juego completo y jugable en el navegador.
 enfoque: Plataformas 2D con física de salto, obstáculos progresivos y estados de victoria y derrota, implementado con el motor de rendering PixiJS y publicado en itch.io para jugar desde el navegador.
-featured: true
-order: 2
+featured: false
+order: 3
 ---
 
 **Carrera al Bachi** es un videojuego de plataformas en 2D, jugable desde el

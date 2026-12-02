@@ -6,7 +6,7 @@ import ItchEmbed from '../components/projects/ItchEmbed.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { getUI, type Lang, DEFAULT_LANG } from '../i18n/ui';
 import { categoryLabel } from '../config/capabilities';
-import { withLocale } from '../utils/paths';
+import { withLocale, withBase } from '../utils/paths';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -17,7 +17,7 @@ const { entry, lang = DEFAULT_LANG } = Astro.props;
 const t = getUI(lang);
 const { Content } = await render(entry);
 
-const { title, summary, category, status, year, tech, links, embed, problema, enfoque } =
+const { title, summary, category, status, year, tech, links, embed, problema, enfoque, gallery } =
   entry.data;
 const slug = entry.id.split('/')[1];
 ---
@@ -71,6 +71,21 @@ const slug = entry.id.split('/')[1];
       </header>
 
       {
+        gallery.length > 0 && (
+          <div class="detail-gallery" data-reveal>
+            {
+              gallery.map((img) => (
+                <figure class="detail-gallery__item">
+                  <img src={withBase(img.src)} alt={img.alt} loading="lazy" width={1440} height={900} />
+                  {img.caption && <figcaption class="mono-note">{img.caption}</figcaption>}
+                </figure>
+              ))
+            }
+          </div>
+        )
+      }
+
+      {
         embed ? (
           <div class="detail-embed" data-reveal>
             <ItchEmbed
@@ -80,12 +95,12 @@ const slug = entry.id.split('/')[1];
               lang={lang}
             />
           </div>
-        ) : (
+        ) : gallery.length === 0 ? (
           <div class="detail-viewport" aria-hidden="true" data-reveal>
             <CelestialDiagram size={180} class="detail-viewport__diagram" />
             <p class="mono-note">{t.projects.noCaptures}</p>
           </div>
-        )
+        ) : null
       }
 
       <div class="detail-body prose" data-reveal>
@@ -179,6 +194,32 @@ const slug = entry.id.split('/')[1];
 
   .detail-embed {
     margin-top: var(--space-xl);
+  }
+
+  /* Galería de capturas */
+  .detail-gallery {
+    margin-top: var(--space-xl);
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .detail-gallery__item img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .detail-gallery__item figcaption {
+    margin-top: var(--space-xs);
+    opacity: 0.85;
+  }
+
+  @media (min-width: 820px) {
+    .detail-gallery {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .detail-viewport {

@@ -16,8 +16,8 @@ embed:
   title: Carrera al Bachi
 problema: A practice project within a vocational training program in the knowledge economy focused on game development; the goal was to produce a complete, browser-playable game.
 enfoque: 2D platformer with jump physics, progressive obstacles and win/lose states, implemented with the PixiJS rendering engine and published on itch.io to play in the browser.
-featured: true
-order: 2
+featured: false
+order: 3
 ---
 
 **Carrera al Bachi** is a 2D platformer playable in the browser: the goal is

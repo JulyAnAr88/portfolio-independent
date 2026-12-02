@@ -156,7 +156,7 @@ const f = t.contact.form;
       const asunto = form!.querySelector<HTMLSelectElement>('#asunto')!.value;
       const mensaje = form!.querySelector<HTMLTextAreaElement>('#mensaje')!.value.trim();
 
-      const subject = `[ASTRYON] ${asunto} — ${nombre}`;
+      const subject = `[Portfolio] ${asunto} — ${nombre}`;
       const body = ['Nombre: ' + nombre, 'Email: ' + emailField.value.trim(), '', mensaje].join(
         '\n'
       );

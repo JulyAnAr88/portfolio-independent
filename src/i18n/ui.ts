@@ -1,9 +1,8 @@
 /**
  * Diccionario de la interfaz: todas las cadenas visibles del sitio, por idioma.
- * Agregar idiomas acá (y en astro.config + contenido) si algún día hace falta.
+ * El sitio es el portfolio personal de Julián Aragón (la sección Journal
+ * está oculta por ahora: sus claves siguen acá para las rutas existentes).
  */
-
-import { SITE } from '../config/site';
 
 export const LANGS = ['es', 'en'] as const;
 export type Lang = 'es' | 'en';
@@ -17,7 +16,7 @@ export const LOCALE_TAGS: Record<Lang, string> = {
 const es = {
   nav: {
     inicio: 'Inicio',
-    estudio: 'Estudio',
+    estudio: 'Sobre mí',
     areas: 'Áreas',
     proyectos: 'Proyectos',
     journal: 'Journal',
@@ -34,9 +33,9 @@ const es = {
       'Diagrama: desde la matemática, pasando por datos y software, hasta los problemas reales.',
   },
   hero: {
-    eyebrow: 'ESTUDIO INDEPENDIENTE · DATOS — TECNOLOGÍA — INTELIGENCIA',
+    eyebrow: 'PORTFOLIO · DATOS — TECNOLOGÍA — INTELIGENCIA',
     description:
-      'Un estudio independiente que explora la intersección entre datos, tecnología e inteligencia.',
+      'Analista de datos, profesor de matemática y desarrollador independiente. Convierto datos, ideas y problemas en cosas útiles.',
     primaryCta: 'Explorar proyectos',
     secondaryCta: 'Conversemos',
     strip: 'Explorar. Comprender. Transformar. — Cada pregunta abre un nuevo horizonte.',
@@ -47,14 +46,14 @@ const es = {
     proyectos: 'Proyectos',
     proceso: 'Proceso de trabajo',
     contacto: 'Contacto',
-    estudio: 'El estudio',
+    estudio: 'Sobre mí',
   },
   philosophy: {
     statement:
       'Todo descubrimiento significativo comienza con una pregunta. Observamos, investigamos y conectamos ideas para comprender problemas complejos y transformar el conocimiento en soluciones útiles.',
     support:
-      'Creemos que el conocimiento no simplemente se acumula: se explora, se cuestiona, se conecta y se transforma en algo significativo. ASTRYON opera como un observatorio del conocimiento: un lugar desde el cual mirar problemas, descubrir patrones y construir nuevas posibilidades.',
-    link: 'Conocer el estudio',
+      'Creo que el conocimiento no simplemente se acumula: se explora, se cuestiona, se conecta y se transforma en algo significativo. Trabajo con una lógica de observatorio: mirar problemas, descubrir patrones y construir nuevas posibilidades.',
+    link: 'Conocer más sobre mí',
     marginalia: 'EXPLORAR — COMPRENDER — TRANSFORMAR',
   },
   areasHome: {
@@ -79,56 +78,64 @@ const es = {
   cta: {
     quote:
       'Todo proyecto empieza en algún punto: una pregunta, un desafío o una idea que vale la pena explorar.',
-    support: 'Contanos qué estás pensando y lo exploramos juntos.',
+    support: 'Contame qué estás pensando y lo exploramos juntos.',
     primary: 'Explorémoslo juntos',
     secondary: 'Ver proyectos',
   },
   footer: {
     explore: 'Explorar',
     channels: 'Canales',
+    desc: 'Analista de datos, profesor de matemática y desarrollador independiente.',
+    whatsappAria: 'Escribime por WhatsApp',
     staticNote: 'sitio estático construido con Astro',
   },
   seo: {
     home: {
       title: null as string | null,
-      description: SITE.description,
+      description:
+        'Portfolio de Julián Aragón: analista de datos, profesor de matemática y desarrollador independiente. Datos, tecnología e inteligencia aplicados a problemas reales.',
     },
     studio: {
-      title: 'Estudio',
+      title: 'Sobre mí',
       description:
-        'La filosofía de ASTRYON STUDIO: qué significa Knowledge is a journey, cómo se combinan investigación, análisis y construcción, y los principios que guían el estudio.',
+        'Quién es Julián Aragón: analista de datos, profesor de matemática y desarrollador independiente. Su filosofía, su enfoque y sus principios de trabajo.',
     },
     capabilities: {
       title: 'Áreas de trabajo',
       description:
-        'Áreas de trabajo de ASTRYON STUDIO: datos y análisis, sistemas y automatización, inteligencia artificial, investigación y desarrollo, y videojuegos y experiencias interactivas.',
+        'Áreas de trabajo de Julián Aragón: datos y análisis, sistemas y automatización, inteligencia artificial, investigación y desarrollo, y videojuegos y experiencias interactivas.',
     },
     projects: {
       title: 'Proyectos',
       description:
-        'Portfolio de proyectos de ASTRYON STUDIO: desarrollo web, herramientas a medida, datos e experiencias interactivas. Proyectos reales, académicos y experimentales, claramente identificados.',
+        'Portfolio de proyectos de Julián Aragón: desarrollo web, herramientas a medida, datos e experiencias interactivas. Proyectos reales, académicos y experimentales, claramente identificados.',
     },
     journal: {
       title: 'Journal',
       description:
-        'Journal de ASTRYON STUDIO: notas técnicas, ideas, experimentos, investigaciones y aprendizajes sobre datos, IA y tecnología.',
+        'Journal de Julián Aragón: notas técnicas, ideas, experimentos, investigaciones y aprendizajes sobre datos, IA y tecnología.',
     },
     contact: {
       title: 'Contacto',
       description:
-        'Contacto de ASTRYON STUDIO: conversemos sobre tu problema, idea o proyecto. Email, GitHub, LinkedIn y más.',
+        'Contacto de Julián Aragón: conversemos sobre tu problema, idea o proyecto. Email, GitHub, LinkedIn y más.',
     },
-    notFound: { title: 'Página no encontrada', description: 'Error 404: la página buscada no existe.' },
+    notFound: {
+      title: 'Página no encontrada',
+      description: 'Error 404: la página buscada no existe en este portfolio.',
+    },
   },
   studio: {
-    h1: 'Un observatorio del conocimiento.',
-    lead: 'ASTRYON STUDIO es un estudio independiente que explora la intersección entre datos, tecnología e inteligencia.',
+    h1: 'Analista de datos, profesor de matemática y desarrollador independiente.',
+    lead: 'Del desarrollo de videojuegos y web al análisis de datos, la automatización y la inteligencia artificial: más que caminos separados, distintas maneras de combinar lógica, creatividad y conocimiento para resolver problemas.',
+    nowEyebrow: 'Ahora mismo',
+    now: 'MAESTRÍA EN CIENCIA DE DATOS (UADER + UNLU)',
     journeyEyebrow: 'Filosofía',
     journeyH2: 'El conocimiento como recorrido',
     journeyP1:
-      '«Knowledge is a journey» es más que un eslogan: es una manera de trabajar. El conocimiento no es algo que simplemente se acumula; se explora, se cuestiona, se conecta y se transforma en soluciones.',
+      '«Knowledge is a journey» es más que un eslogan: es la manera en que trabajo. El conocimiento no es algo que simplemente se acumula; se explora, se cuestiona, se conecta y se transforma en soluciones.',
     journeyP2:
-      'Cada proyecto se trata como un recorrido: partir de una pregunta real, observar el problema y sus datos, explorar los caminos posibles y construir una respuesta que aporte claridad y utilidad. La estrella del símbolo de ASTRYON representa exactamente eso: una referencia para orientarse, no un destino final.',
+      'Cada proyecto lo trato como un recorrido: partir de una pregunta real, observar el problema y sus datos, explorar los caminos posibles y construir una respuesta que aporte claridad y utilidad. La estrella del símbolo del sitio representa exactamente eso: una referencia para orientarse, no un destino final.',
     approachEyebrow: 'Enfoque',
     approachH2: 'Datos, tecnología e inteligencia',
     approachP:
@@ -142,13 +149,11 @@ const es = {
     principlesEyebrow: 'Principios',
     principles: [
       { title: 'Curiosidad', text: 'Cada pregunta abre un horizonte. La curiosidad es el motor que inicia cada recorrido.' },
-      { title: 'Rigor', text: 'Verificar antes de afirmar. Los datos y las afirmaciones se sostienen con evidencia.' },
-      { title: 'Exploración', text: 'Probar, comparar y equivocarse rápido para encontrar el enfoque correcto.' },
-      { title: 'Claridad', text: 'Explicar sin jerga innecesaria. La complejidad se resuelve, no se exhibe.' },
+      { title: 'Rigor', text: 'Verifico antes de afirmar. Los datos y las afirmaciones se sostienen con evidencia.' },
+      { title: 'Exploración', text: 'Pruebo, comparo y me equivoco rápido para encontrar el enfoque correcto.' },
+      { title: 'Claridad', text: 'Explico sin jerga innecesaria. La complejidad se resuelve, no se exhibe.' },
       { title: 'Utilidad', text: 'El resultado final tiene que resolver algo concreto para alguien concreto.' },
     ],
-    founderEyebrow: 'Quién está detrás',
-    founderLinks: { github: 'GitHub', linkedin: 'LinkedIn', portfolio: 'Portfolio personal' },
   },
   capabilities: {
     h1: 'Cinco formas de mirar un mismo problema.',
@@ -183,7 +188,7 @@ const es = {
   },
   contact: {
     h1: 'Conversemos.',
-    lead: 'Todo proyecto empieza con una conversación: un problema, una idea o una pregunta. Escribí y lo exploramos juntos.',
+    lead: 'Todo proyecto empieza con una conversación: un problema, una idea o una pregunta. Escribime y lo exploramos juntos.',
     channelsHeading: 'CANALES DIRECTOS',
     locationNote: 'Respuesta habitual en 24–48 hs',
     form: {
@@ -227,7 +232,7 @@ export type UI = typeof es;
 const en: UI = {
   nav: {
     inicio: 'Home',
-    estudio: 'Studio',
+    estudio: 'About',
     areas: 'Areas',
     proyectos: 'Projects',
     journal: 'Journal',
@@ -243,9 +248,9 @@ const en: UI = {
     flowAlt: 'Diagram: from mathematics, through data and software, to real problems.',
   },
   hero: {
-    eyebrow: 'INDEPENDENT STUDIO · DATA — TECHNOLOGY — INTELLIGENCE',
+    eyebrow: 'PORTFOLIO · DATA — TECHNOLOGY — INTELLIGENCE',
     description:
-      'An independent studio exploring the intersection of data, technology and intelligence.',
+      'Data analyst, math teacher and independent developer. I turn data, ideas and problems into useful things.',
     primaryCta: 'Explore projects',
     secondaryCta: 'Start a conversation',
     strip: 'Explore. Understand. Transform. — Every question opens a new horizon.',
@@ -256,14 +261,14 @@ const en: UI = {
     proyectos: 'Projects',
     proceso: 'Work process',
     contacto: 'Contact',
-    estudio: 'The studio',
+    estudio: 'About',
   },
   philosophy: {
     statement:
       'Every meaningful discovery begins with a question. We observe, investigate and connect ideas to understand complex problems and turn knowledge into meaningful solutions.',
     support:
-      'We believe knowledge is not simply collected: it is explored, questioned, connected and transformed into something meaningful. ASTRYON works as an observatory of knowledge: a place from which to look at problems, discover patterns and build new possibilities.',
-    link: 'Meet the studio',
+      'I believe knowledge is not simply collected: it is explored, questioned, connected and transformed into something meaningful. I work with an observatory mindset: looking at problems, discovering patterns and building new possibilities.',
+    link: 'More about me',
     marginalia: 'EXPLORE — UNDERSTAND — TRANSFORM',
   },
   areasHome: {
@@ -288,57 +293,64 @@ const en: UI = {
   cta: {
     quote:
       'Every project begins somewhere: with a question, a challenge or an idea worth exploring.',
-    support: 'Tell us what you are thinking and let’s explore it together.',
+    support: 'Tell me what you are thinking and let’s explore it together.',
     primary: 'Let’s explore it together',
     secondary: 'View projects',
   },
   footer: {
     explore: 'Explore',
     channels: 'Channels',
+    desc: 'Data analyst, math teacher and independent developer.',
+    whatsappAria: 'Message me on WhatsApp',
     staticNote: 'static site built with Astro',
   },
   seo: {
     home: {
       title: null,
       description:
-        'ASTRYON STUDIO is an independent studio exploring the intersection of data, technology and intelligence: analytics, automation, AI, research and interactive experiences.',
+        "Julián Aragón's portfolio: data analyst, math teacher and independent developer. Data, technology and intelligence applied to real problems.",
     },
     studio: {
-      title: 'Studio',
+      title: 'About',
       description:
-        'The philosophy of ASTRYON STUDIO: what “Knowledge is a journey” means, how research, analysis and building combine, and the principles that guide the studio.',
+        'Who Julián Aragón is: data analyst, math teacher and independent developer. His philosophy, approach and working principles.',
     },
     capabilities: {
       title: 'Areas of work',
       description:
-        'ASTRYON STUDIO’s areas of work: data & insights, systems & automation, artificial intelligence, research & development, and video games & interactive experiences.',
+        'Julián Aragón’s areas of work: data & insights, systems & automation, artificial intelligence, research & development, and video games & interactive experiences.',
     },
     projects: {
       title: 'Projects',
       description:
-        'ASTRYON STUDIO’s project portfolio: web development, bespoke tools, data and interactive experiences. Real, academic and experimental projects, clearly identified.',
+        'Julián Aragón’s project portfolio: web development, bespoke tools, data and interactive experiences. Real, academic and experimental projects, clearly identified.',
     },
     journal: {
       title: 'Journal',
       description:
-        'The ASTRYON STUDIO journal: technical notes, ideas, experiments, research and lessons learned about data, AI and technology.',
+        'Julián Aragón’s journal: technical notes, ideas, experiments, research and lessons learned about data, AI and technology.',
     },
     contact: {
       title: 'Contact',
       description:
-        'Contact ASTRYON STUDIO: let’s talk about your problem, idea or project. Email, GitHub, LinkedIn and more.',
+        'Contact Julián Aragón: let’s talk about your problem, idea or project. Email, GitHub, LinkedIn and more.',
     },
-    notFound: { title: 'Page not found', description: '404 error: the page you are looking for does not exist.' },
+    notFound: {
+      title: 'Page not found',
+      description: '404 error: the page you are looking for does not exist in this portfolio.',
+    },
   },
   studio: {
-    h1: 'An observatory of knowledge.',
-    lead: 'ASTRYON STUDIO is an independent studio exploring the intersection of data, technology and intelligence.',
+    h1: 'Data analyst, math teacher and independent developer.',
+    lead: 'From game and web development to data analysis, automation and artificial intelligence: less separate roads than different ways of combining logic, creativity and knowledge to solve problems.',
+    nowEyebrow: 'Right now',
+    now: 'MASTER’S IN DATA SCIENCE (UADER + UNLU)',
     journeyEyebrow: 'Philosophy',
     journeyH2: 'Knowledge as a journey',
     journeyP1:
-      '“Knowledge is a journey” is more than a slogan: it is a way of working. Knowledge is not simply collected; it is explored, questioned, connected and transformed into solutions.',
+      '“Knowledge is a journey” is more than a slogan: it is the way I work. Knowledge is not simply collected; it is explored, questioned, connected and transformed into solutions.',
     journeyP2:
-      'Every project is treated as a journey: start from a real question, observe the problem and its data, explore the possible paths and build an answer that brings clarity and usefulness. The star in the ASTRYON symbol stands for exactly that: a reference to orient yourself by, not a final destination.',
+      'I treat every project as a journey: start from a real question, observe the problem and its data, explore the possible paths and build an answer that brings clarity and usefulness. The star in the site’s symbol stands for exactly that: a reference to orient yourself by, not a final destination.',
     approachEyebrow: 'Approach',
     approachH2: 'Data, technology and intelligence',
     approachP:
@@ -352,13 +364,11 @@ const en: UI = {
     principlesEyebrow: 'Principles',
     principles: [
       { title: 'Curiosity', text: 'Every question opens a horizon. Curiosity is the engine that starts every journey.' },
-      { title: 'Rigor', text: 'Verify before claiming. Data and statements are backed by evidence.' },
-      { title: 'Exploration', text: 'Test, compare and fail fast to find the right approach.' },
-      { title: 'Clarity', text: 'Explain without unnecessary jargon. Complexity is solved, not displayed.' },
+      { title: 'Rigor', text: 'I verify before claiming. Data and statements are backed by evidence.' },
+      { title: 'Exploration', text: 'I test, compare and fail fast to find the right approach.' },
+      { title: 'Clarity', text: 'I explain without unnecessary jargon. Complexity is solved, not displayed.' },
       { title: 'Usefulness', text: 'The end result has to solve something concrete for someone concrete.' },
     ],
-    founderEyebrow: 'Who is behind it',
-    founderLinks: { github: 'GitHub', linkedin: 'LinkedIn', portfolio: 'Personal portfolio' },
   },
   capabilities: {
     h1: 'Five ways of looking at the same problem.',
@@ -393,7 +403,7 @@ const en: UI = {
   },
   contact: {
     h1: 'Let’s talk.',
-    lead: 'Every project starts with a conversation: a problem, an idea or a question. Write to us and we’ll explore it together.',
+    lead: 'Every project starts with a conversation: a problem, an idea or a question. Write to me and we’ll explore it together.',
     channelsHeading: 'DIRECT CHANNELS',
     locationNote: 'Usual response within 24–48 hours',
     form: {

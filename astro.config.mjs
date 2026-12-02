@@ -29,7 +29,12 @@ export const BASE = '/astryon-studio';
 export default defineConfig({
   site: SITE_URL,
   base: BASE,
-  integrations: [sitemap()],
+  integrations: [
+    // El Journal está oculto por ahora: fuera del sitemap (las rutas siguen existiendo)
+    sitemap({
+      filter: (page) => !page.includes('/journal'),
+    }),
+  ],
   // i18n nativo: español (por defecto) en la raíz, inglés bajo /en/.
   // La estructura de carpetas en src/pages/ ya respeta este esquema.
   i18n: {

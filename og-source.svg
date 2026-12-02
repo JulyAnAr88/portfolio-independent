@@ -1,5 +1,5 @@
 <!--
-  Imagen social OG de ASTRYON STUDIO (1200x630) — versión generada desde SVG
+  Imagen social OG de Julián Aragón (1200x630) — versión generada desde SVG
   con la paleta de la marca. Se rasteriza a public/og.png con sharp.
   Reemplazable por el arte definitivo cuando exista.
 -->
@@ -46,7 +46,7 @@
 
   <!-- Texto de marca -->
   <text x="100" y="524" font-family="Liberation Serif, serif" font-weight="700"
-    font-size="46" letter-spacing="10" fill="#E9E5DC">ASTRYON STUDIO</text>
-  <text x="102" y="572" font-family="Liberation Serif, serif" font-style="italic"
-    font-size="30" fill="#B69A70">Knowledge is a journey.</text>
+    font-size="52" letter-spacing="7" fill="#E9E5DC">Julián Aragón</text>
+  <text x="102" y="570" font-family="Liberation Serif, serif" font-style="italic"
+    font-size="28" fill="#B69A70">Knowledge is a journey.</text>
 </svg>

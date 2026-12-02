@@ -32,6 +32,16 @@ const projects = defineCollection({
     /** Textos opcionales de detalle. */
     problema: z.string().optional(),
     enfoque: z.string().optional(),
+    /** Galería de capturas (rutas bajo /public, p. ej. '/projects/gimnasio/inicio.webp'). */
+    gallery: z
+      .array(
+        z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string().optional(),
+        })
+      )
+      .default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),
   }),

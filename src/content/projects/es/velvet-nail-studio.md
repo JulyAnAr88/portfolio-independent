@@ -10,7 +10,7 @@ links:
 problema: Un negocio de cuidado y diseño de uñas necesitaba mostrar sus servicios y permitir que cada clienta arme su propio presupuesto, sin depender de plataformas pagas ni de editar código para cada cambio de precio.
 enfoque: Sitio web estático de una sola página con una calculadora de precios que combina técnicas, decoraciones y retiros. Toda la información de negocio (precios, contacto, galería) vive en archivos JSON pensados para ser editados sin conocimientos técnicos.
 featured: false
-order: 3
+order: 4
 ---
 
 Sitio web estático para **VELVET**, una marca de cuidado, diseño y
