@@ -33,9 +33,7 @@ export const SOCIALS = [
     label: 'LinkedIn',
     url: 'https://www.linkedin.com/in/julian-aragon-datos/',
     handle: 'Julián Aragón',
-  },
-  { label: 'Instagram', url: 'https://www.instagram.com/july.aragorn/', handle: '@july.aragorn' },
-  { label: 'X', url: 'https://twitter.com/julyaragorn', handle: '@julyaragorn' },
+  },  
   { label: 'WhatsApp', url: 'https://wa.me/5493425387363', handle: '+54 9 342 538-7363' },
 ] as const;
 
