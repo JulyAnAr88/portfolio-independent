@@ -31,7 +31,7 @@ export const SOCIALS = [
   { label: 'GitHub', url: 'https://github.com/JulyAnAr88', handle: '@JulyAnAr88' },
   {
     label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/juli%C3%A1n-arag%C3%B3n-73a061220/',
+    url: 'https://www.linkedin.com/in/julian-aragon-datos/',
     handle: 'Julián Aragón',
   },
   { label: 'Instagram', url: 'https://www.instagram.com/july.aragorn/', handle: '@july.aragorn' },

@@ -42,6 +42,12 @@ const projects = defineCollection({
         })
       )
       .default([]),
+    /**
+     * 'default' → grilla 2 columnas por flujo automático.
+     * 'full-left' → la primera imagen (página completa) queda en la columna
+     * izquierda y el resto se apila a la derecha.
+     */
+    galleryLayout: z.enum(['default', 'full-left']).default('default'),
     featured: z.boolean().default(false),
     order: z.number().default(99),
   }),

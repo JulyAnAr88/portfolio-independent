@@ -7,7 +7,11 @@ tech: ['HTML', 'CSS', 'JavaScript', 'JSON']
 links:
   - label: Repositorio
     url: https://github.com/JulyAnAr88/nails-ro
+galleryLayout: full-left
 gallery:
+  - src: '/projects/velvet/completa.webp'
+    alt: 'Página completa del sitio de VELVET Nail Studio.'
+    caption: 'Página completa'
   - src: '/projects/velvet/inicio.webp'
     alt: 'Landing de VELVET Nail Studio: logotipo con estrellas, lema "Your nails, your style." y accesos a reservas.'
     caption: 'Landing'
@@ -17,9 +21,6 @@ gallery:
   - src: '/projects/velvet/calculadora.webp'
     alt: 'Calculadora de presupuestos: técnicas, decoraciones y retiros elegibles por la clienta.'
     caption: 'Calculadora de presupuestos'
-  - src: '/projects/velvet/completa.webp'
-    alt: 'Página completa del sitio de VELVET Nail Studio.'
-    caption: 'Página completa'
 problema: Un negocio de cuidado y diseño de uñas necesitaba mostrar sus servicios y permitir que cada clienta arme su propio presupuesto, sin depender de plataformas pagas ni de editar código para cada cambio de precio.
 enfoque: Sitio web estático de una sola página con una calculadora de precios que combina técnicas, decoraciones y retiros. Toda la información de negocio (precios, contacto, galería) vive en archivos JSON pensados para ser editados sin conocimientos técnicos.
 featured: false

@@ -7,7 +7,11 @@ tech: ['HTML', 'CSS', 'JavaScript']
 links:
   - label: Visitar sitio
     url: https://upstudiocreativo.com.ar/
+galleryLayout: full-left
 gallery:
+  - src: '/projects/up-estudio/completa.webp'
+    alt: 'Página completa del sitio de UP Estudio Creativo.'
+    caption: 'Página completa'
   - src: '/projects/up-estudio/inicio.webp'
     alt: 'Landing de UP Estudio Creativo: titular "Tu marca, con una estrategia que sí se nota." junto a una tarjeta de informe de redes.'
     caption: 'Landing'
@@ -17,9 +21,6 @@ gallery:
   - src: '/projects/up-estudio/servicios.webp'
     alt: 'Catálogo de servicios a medida con cotización directa por WhatsApp.'
     caption: 'Servicios'
-  - src: '/projects/up-estudio/completa.webp'
-    alt: 'Página completa del sitio de UP Estudio Creativo.'
-    caption: 'Página completa'
 problema: UP Estudio Creativo necesitaba una presencia web clara que mostrara sus planes de gestión de redes, sus servicios puntuales y su propuesta, con un canal de contacto inmediato y medible.
 enfoque: "Diseño y desarrollo de una página única a medida, con navegación por secciones, presentación de planes y servicios, y botones de contacto directo por WhatsApp con mensajes pre-cargados según el plan o servicio elegido."
 featured: true
