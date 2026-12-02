@@ -19,7 +19,7 @@ export const SITE = {
     en: "Julián Aragón's portfolio: data analyst, math teacher and independent developer. Data, technology and intelligence applied to real problems.",
   },
   /** URL pública completa (dominio + subpath). Ajustar si cambia el nombre del repo o hay dominio propio. */
-  url: 'https://julyanar88.github.io/astryon-studio',
+  url: 'https://julyanar88.github.io/portfolio-independent',
   ogImage: '/og.png',
   location: 'Santa Fe, Argentina',
   email: 'july.an.ar88@gmail.com',

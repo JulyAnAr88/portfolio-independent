@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
  * ─── Configuración de despliegue ────────────────────────────────────────────
  *
  * Escenario por defecto: GitHub Pages como página de PROYECTO
- *   https://julyanar88.github.io/astryon-studio/
+ *   https://julyanar88.github.io/portfolio-independent/
  *
  * Si cambia el escenario, ajustar SOLO estas dos constantes:
  *
@@ -24,7 +24,7 @@ import sitemap from '@astrojs/sitemap';
  */
 
 export const SITE_URL = 'https://julyanar88.github.io';
-export const BASE = '/astryon-studio';
+export const BASE = '/portfolio-independent';
 
 export default defineConfig({
   site: SITE_URL,

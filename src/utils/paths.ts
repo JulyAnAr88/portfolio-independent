@@ -4,7 +4,7 @@
 
 export type Lang = 'es' | 'en';
 
-/** Base del deploy (p. ej. '/astryon-studio' en GitHub Pages, '' en raíz). */
+/** Base del deploy (p. ej. '/portfolio-independent' en GitHub Pages, '' en raíz). */
 export const BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/+$/, '');
 
 /** Prefija rutas internas con el base del deploy. */
@@ -15,7 +15,7 @@ export function withBase(path: string): string {
 
 /**
  * Ruta interna para un idioma dado, base incluida.
- * @example withLocale('en', '/projects/') // → '/astryon-studio/en/projects/'
+ * @example withLocale('en', '/projects/') // → '/portfolio-independent/en/projects/'
  */
 export function withLocale(lang: Lang, path: string): string {
   const p = path.startsWith('/') ? path : `/${path}`;
