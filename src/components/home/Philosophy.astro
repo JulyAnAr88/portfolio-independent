@@ -28,6 +28,8 @@ const t = getUI(lang);
 <style>
   .philosophy {
     display: grid;
+    /* Siempre dos columnas: contenido + marginalia vertical al lado (igual en mobile) */
+    grid-template-columns: 1fr auto;
     gap: var(--space-lg);
   }
 
@@ -57,9 +59,10 @@ const t = getUI(lang);
     opacity: 0.7;
   }
 
-  @media (min-width: 820px) {
-    .philosophy {
-      grid-template-columns: 1fr auto;
+  /* En mobile el botón de WhatsApp flota sobre esta zona: se separa un poco */
+  @media (max-width: 819px) {
+    .philosophy__marginalia {
+      margin-bottom: 4.5rem;
     }
   }
 </style>
