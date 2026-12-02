@@ -1,5 +1,5 @@
 ---
-title: "Corpo Gym — Gym management system"
+title: "Gym management system"
 summary: "Full-stack web application for gym management: members, memberships, payments, workout routines with PDF export, analytics and group classes."
 category: systems-automation
 status: publicado

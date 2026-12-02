@@ -1,5 +1,5 @@
 ---
-title: "Corpo Gym — Sistema de gestión para gimnasios"
+title: "Sistema de gestión para gimnasios"
 summary: "Aplicación web full-stack para la gestión de un gimnasio: socios, membresías, pagos, rutinas con exportación a PDF, analítica y actividades grupales."
 category: systems-automation
 status: publicado
