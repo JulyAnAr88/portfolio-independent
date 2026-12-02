@@ -326,7 +326,7 @@ html:has([data-theme='parchment']) {
 /* ---------- Botón flotante de WhatsApp ---------- */
 .wsp-fab {
   position: fixed;
-  left: 1.4rem;
+  right: 1.4rem;
   bottom: 1.4rem;
   z-index: 80;
   width: 3.4rem;

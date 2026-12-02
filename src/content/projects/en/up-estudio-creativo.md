@@ -7,8 +7,21 @@ tech: ['HTML', 'CSS', 'JavaScript']
 links:
   - label: Visit site
     url: https://upstudiocreativo.com.ar/
+gallery:
+  - src: '/projects/up-estudio/inicio.webp'
+    alt: 'Landing page of UP Estudio Creativo: headline “Tu marca, con una estrategia que sí se nota.” next to a social media report card.'
+    caption: 'Landing'
+  - src: '/projects/up-estudio/planes.webp'
+    alt: 'Monthly social media management plans section with launch prices.'
+    caption: 'Plans'
+  - src: '/projects/up-estudio/servicios.webp'
+    alt: 'Bespoke services catalog with direct WhatsApp quoting.'
+    caption: 'Services'
+  - src: '/projects/up-estudio/completa.webp'
+    alt: 'Full page of the UP Estudio Creativo website.'
+    caption: 'Full page'
 problema: UP Estudio Creativo needed a clear web presence showing its social media plans, its one-off services and its proposal, with an immediate, measurable contact channel.
-enfoque: Design and development of a bespoke single page, with section navigation, presentation of plans and services, and direct WhatsApp contact buttons with pre-loaded, context-aware messages for each plan or service chosen.
+enfoque: "Design and development of a bespoke single page, with section navigation, presentation of plans and services, and direct WhatsApp contact buttons with pre-loaded, context-aware messages for each plan or service chosen."
 featured: true
 order: 2
 ---

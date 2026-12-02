@@ -32,17 +32,13 @@
     <circle cx="640" cy="540" r="1.6" opacity="0.4"/>
   </g>
 
-  <!-- Símbolo ASTRYON: A construida con arcos y estrella de ocho puntas -->
+  <!-- Monograma JA: letras con trazos finos de latón -->
   <g stroke="#B69A70" fill="none" stroke-linecap="round">
-    <path d="M172 372 Q206 240 240 132" stroke-width="4"/>
-    <path d="M308 372 Q274 240 240 132" stroke-width="4"/>
-    <path d="M186 326 Q240 302 294 326" stroke-width="3"/>
+    <path d="M188 372 V290 Q188 250 156 250" stroke-width="4"/>
+    <path d="M220 372 Q238 306 252 250" stroke-width="4"/>
+    <path d="M284 372 Q266 306 252 250" stroke-width="4"/>
+    <path d="M231 314 Q252 302 273 314" stroke-width="3"/>
   </g>
-  <path fill="#B69A70"
-    d="M240 214 C243 240 254 251 280 254 C254 257 243 268 240 294 C237 268 226 257 200 254 C226 251 237 240 240 214 Z"/>
-  <path fill="#B69A70" opacity="0.85"
-    transform="rotate(45 240 254)"
-    d="M240 226 C242 242 248 250 264 252 C248 254 242 262 240 278 C238 262 232 254 216 252 C232 250 238 242 240 226 Z"/>
 
   <!-- Texto de marca -->
   <text x="100" y="524" font-family="Liberation Serif, serif" font-weight="700"
